@@ -18,15 +18,15 @@ student:
   github:         Yerassy11     # your GitHub username, the one that owns the repo
 
 assistant:
-  tool:                # the assistant of Task 3: Bolt.new, Claude Code, Cursor, ...
-  model:               # its exact model with its version, or: not displayed
+  tool: ChatGPT         # the assistant of Task 3: Bolt.new, Claude Code, Cursor, ...
+  model: GPT-6 Sol      # its exact model with its version, or: not displayed
 
 project:
   starting_point:      week-11 # week-11 | week-10 | week-08 | new
   baseline_commit:    4719b41 # the commit of Part 1: git rev-parse --short HEAD after "baseline frozen"
-  language:            # ts | js | py | other   the code-based build's language
-  lowcode_builder:     # the builder's name, e.g. Appsmith
-  lowcode_plan:        # its free plan's name, e.g. free (Community)
+  language: ts         # ts | js | py | other   the code-based build's language
+  lowcode_builder: Google Sheets # the builder's name, e.g. Appsmith
+  lowcode_plan: free Google Account # its free plan's name, e.g. free (Community)
 
 counts:
   code_pass: 8         # T-cases with code verdict PASS in lab-report.md §6
@@ -45,7 +45,7 @@ checker:
   pass: 18
   fail: 0
   error: 0
-  commit: e8cd4de    # the commit you ran the checker at: git rev-parse --short HEAD
+  commit: 55d3c95    # the commit you ran the checker at: git rev-parse --short HEAD
                        # (normally the commit just before you commit this file — that is fine)
   known_fails: [] # every check ID still FAIL or ERROR, explained in lab-report.md §9.5
 
@@ -54,14 +54,14 @@ review_findings:
   # about: a test case (T1-T8), a criterion (SC1-SC6), a reason code, or a file.
   # Worthless:        "Low-code was easier but less flexible"
   # Worth everything: "T8: the builder appended every check to the bookings table, so the data changed - FAIL"
-  -
-  -
-  -
+  - 'T1: the code module returned available, but the low-code export showed invalid_time for valid 11:30 and 60 minutes.'
+  - 'T7: the code module returned available for 13:00–14:00, which touches B2; the low-code case was not run.'
+  - 'T8: the code module left B1 and B2 unchanged after T1–T7; low-code booking data was not inspected after those cases.'
 
 honesty:
-  contract_before_build:         # yes | no   §3 and T1-T8's expected results committed before either build
-  booking_rules_unchanged:       # yes | no   no rule changed to make one build pass
-  simulated_never_passed:        # yes | no   no simulated result counted as PASS in §6
-  only_own_systems_tested:       # yes | no   §8 touched only your own builds and account
-  outputs_unedited:              # yes | no   every run in lab-report.md is pasted from a real terminal
-  ai_usage_disclosed:            # yes | no   AI_USAGE.md is complete
+  contract_before_build:   yes      # yes | no   §3 and T1-T8's expected results committed before either build
+  booking_rules_unchanged:    yes   # yes | no   no rule changed to make one build pass
+  simulated_never_passed:       yes # yes | no   no simulated result counted as PASS in §6
+  only_own_systems_tested:     yes  # yes | no   §8 touched only your own builds and account
+  outputs_unedited:            yes  # yes | no   every run in lab-report.md is pasted from a real terminal
+  ai_usage_disclosed:         yes   # yes | no   AI_USAGE.md is complete
