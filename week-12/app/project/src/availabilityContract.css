@@ -1,0 +1,13 @@
+.availability-contract { box-sizing:border-box; max-width:680px; margin:1.5rem auto; padding:1.25rem; border:1px solid #cbd5e1; border-radius:12px; background:#fff; color:#0f172a; font-family:system-ui,sans-serif; }
+.availability-contract h2 { margin-top:0; }
+.availability-contract .fixed-bookings { background:#f1f5f9; padding:0.75rem 1rem; border-radius:8px; }
+.availability-contract .fixed-bookings ul { margin:0.5rem 0 0; padding-left:1.5rem; }
+.availability-contract form { display:grid; gap:0.5rem; margin-top:1rem; }
+.availability-contract label { font-weight:600; }
+.availability-contract input[type='time'],.availability-contract input[type='number'] { box-sizing:border-box; width:100%; padding:0.65rem; border:1px solid #94a3b8; border-radius:6px; font:inherit; }
+.availability-contract .contract-checkbox { display:flex; align-items:center; gap:0.6rem; margin:0.5rem 0; }
+.availability-contract button { padding:0.7rem 1rem; border:0; border-radius:6px; background:#1d4ed8; color:#fff; font:inherit; cursor:pointer; }
+.availability-contract button:focus-visible,.availability-contract input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+.availability-contract .contract-decision { margin-top:1rem; padding:0.8rem; border:1px solid #64748b; border-radius:8px; overflow-wrap:anywhere; }
+.availability-contract .contract-decision p { margin:0.4rem 0; }
+@media(max-width:480px) { .availability-contract { margin:0.5rem; padding:0.9rem; } }

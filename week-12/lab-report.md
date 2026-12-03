@@ -103,14 +103,18 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `app/project/src/availabilityContract.ts` — `toMinutes` and the first three branches of `checkAvailability` | Parses same-day `HH:MM`, rejects invalid duration/end time, past start and durations over 120 minutes in the specified order. |
+| Availability calculation | `app/project/src/availabilityContract.ts` — `checkAvailability` | Checks blocked status and strict overlap against frozen B1/B2, then returns `isAvailable`, one of six `reasonCode` values and `message` without changing bookings. |
+| UI display | `app/project/src/AvailabilityContractPanel.tsx` — `AvailabilityContractPanel` (mounted by `App`) | Accepts start, duration, current time and blocked status; shows fixed bookings, decision, reason code and message. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app/project
+npm ci
+npx vitest run
+npm run build
+npm run dev
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -118,16 +122,227 @@ How each build will **show** the criterion: the field, the message, the rule.
 What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
 it):
 
+````text
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my existing React + TypeScript Vite application. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.The deck's scenario (slide 12): **one fictional campus room with a fixed set of existing bookings.
+A student selects a future start time and a duration. The system returns Available or Unavailable
+with a clear reason.** No real personal data, no login, no payment, no production database. The
+*Explain availability* feature of Week 11 is **not required**. It may stay in your project.
+
+### 3.1 The fixed data
+
 ```text
-(paste here)
+Room:            Room A-101 (fictional)
+Bookings:        B1 10:00-11:00    B2 14:00-15:00     (the same day as the request)
+Current time:    09:00 for every test case (an input on the page, so the tests do not depend
+                 on the clock)
+Room status:     blocked = no, unless a case says yes
 ```
+
+Your Week 10–11 page already has B1 and a current-time field. **Add B2.** It makes T7 possible.
+
+### 3.2 Inputs and outputs (deck slide 24)
+
+| Field | Direction | Type and allowed values |
+| --- | --- | --- |
+| `start` | input | a time `HH:MM`, the same day |
+| `durationMinutes` | input | a whole number of minutes |
+| `roomBlocked` | input | yes / no |
+| `now` | input | a time `HH:MM` (09:00 in the tests) |
+| `bookings` | input | the fixed list of §3.1, never changed by a check |
+| `isAvailable` | output | true / false |
+| `reasonCode` | output | one of the six codes below |
+| `message` | output | the sentence the student sees |
+
+Keep the field names and the codes **spelled exactly as here** in both builds, even where a builder
+or a language would rename them. A renamed code is a different contract.
+
+### 3.3 The rules, in this order, and the six reason codes
+
+These are Week 11's codes, with the request given as a start and a duration (end = start + duration):
+
+| Order | Rule | `reasonCode` | Example `message` |
+| --- | --- | --- | --- |
+| 1 | the duration is not a whole number, or is 0 or less, or the end is after 24:00 | `invalid_time` | Enter a duration from 1 to 120 minutes. |
+| 2 | the start is not after the current time | `past_time` | Choose a start time later than now. |
+| 3 | the duration is more than 120 minutes | `too_long` | A booking can last at most 120 minutes. |
+| 4 | the room is blocked | `room_blocked` | Room A-101 is blocked. |
+| 5 | it overlaps a booking: `start < booking.end` and `end > booking.start` | `overlap` | Overlaps the booking 10:00-11:00. |
+| 6 | none of the above | `available` | Room A-101 is available 11:30-12:30. |
+
+The messages are examples: word yours as you like, but they must be clear (SC6). The codes and the
+order are fixed. A booking that only **touches** another one (ends at 14:00 when B2 starts at
+14:00) does not overlap.
+
+### 3.4 The shared acceptance criteria (deck slide 13)
+
+The deck numbers these AC1–AC6. Your project's suite already uses AC1–AC6 for Week 10's contract,
+in a different order, so this lab calls the shared criteria **SC1–SC6**. The text is the deck's:
+
+```text
+SC1 Start time must be in the future.
+SC2 Duration must be greater than zero and at most 120 minutes.
+SC3 Overlapping bookings are unavailable.
+SC4 Blocked room is unavailable.
+SC5 Display a clear decision without changing existing bookings.
+SC6 Invalid input receives understandable feedback.
+```
+
+### 3.5 The eight cases (deck slide 27)
+
+Every case uses the fixed data of §3.1 (now 09:00, B1 and B2, not blocked unless stated):
+
+| ID | Case | Input | Expected |
+| --- | --- | --- | --- |
+| T1 | valid free interval | 11:30, 60 min | Available · `available` |
+| T2 | overlap with an existing booking | 10:30, 60 min | Unavailable · `overlap` |
+| T3 | blocked room | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` |
+| T4 | duration = 0 | 11:30, 0 min | validation error · `invalid_time` |
+| T5 | duration = 121 minutes | 11:30, 121 min | validation error · `too_long` |
+| T6 | past start time | 08:00, 30 min | validation error · `past_time` |
+| T7 | adjacent, non-overlapping interval | 13:00, 60 min (ends when B2 starts) | Available · `available` |
+| T8 | booking data unchanged after checks | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` |
+
+Copy the **Input** and **Expected** columns into §6 of the worksheet **before you build anything**
+(deck slide 24: "prepare a common set of test inputs before implementation"). The checker compares
+your expected column with this table.
+````
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
-```text
-(paste here)
+````text
+## **Smart Campus — Implementation**
+
+The implementation will use the existing React + TypeScript/Vite architecture, with the booking rules separated from the interface.
+
+
+
+The contract is fixed:
+
+- **Room:** Room A-101, fictional.
+- **Existing bookings:** B1 (10:00–11:00) and B2 (14:00–15:00).
+- **Default current time:** 09:00, manually editable.
+- **Inputs:** `start`, `durationMinutes`, `roomBlocked`, `now`, `bookings`.
+- **Outputs:** `isAvailable`, `reasonCode`, `message`.
+- **Rules:** evaluated in the exact specified priority order.
+- **SC1–SC6:** preserved without changing their definitions.
+
+One important distinction: `unchanged` in T8 is a **test assertion**, not a seventh `reasonCode`. The application will continue using exactly the six permitted reason codes.
+
+
+
+The availability checker will be deterministic and read-only. It will not use the system clock, modify bookings, create reservations, or contact external services.
+
+## **Implementation files**
+
+**Download Smart Campus implementation patch⁠**
+
+
+
+ZIP containing 4 source files and integration instructions
+
+|   |
+| - |
+
+File
+
+|   |
+| - |
+
+Purpose
+
+|   |
+| - |
+
+`src/availabilityContract.ts`
+
+|   |
+| - |
+
+Pure booking rules, six exact reason codes, B1 and B2
+
+|   |
+| - |
+
+`src/AvailabilityContractPanel.tsx`
+
+|   |
+| - |
+
+React form, decision, readable feedback
+
+|   |
+| - |
+
+`src/availabilityContract.css`
+
+|   |
+| - |
+
+Responsive UI styling
+
+|   |
+| - |
+
+`src/availabilityContract.test.ts`
+
+|   |
+| - |
+
+T1–T8 and additional regression tests
+
+|   |
+| - |
+
+`README.md`
+
+|   |
+| - |
+
+Integration, commands, and limitations
+
+## **Verification**
+
+ 8/8 direct contract checks passed
+
+The deterministic TypeScript module compiled successfully, and direct Node.js assertions passed for T1–T8.
+
+
+
+**Important:** These were independent checks, not a Vitest run inside your actual application. I have not verified the React build, full legacy test suite, or browser behavior.
+
+## **Integration into your existing application**
+
+The patch is additive: it does not overwrite your existing `booking.ts`, remove previous tests, or delete the optional Explain Availability feature.
+
+
+
+Copy the four source files into your Vite application's `src/` directory. Then add this import to your existing `App.tsx`:
+```javascript
+import { AvailabilityContractPanel } from './AvailabilityContractPanel';
 ```
+
+Render it within your existing JSX:
+```
+<AvailabilityContractPanel />
+```
+
+Finally, run these commands from the Vite application's directory:
+```arduino
+npm install
+npx vitest run
+npm run build
+npm run dev
+```
+
+### **Limitations**
+
+The implementation supports only one fictional room and same-day requests. It does not persist bookings, integrate with a database, or handle concurrent reservations. The new panel is independent of your previous UI, so final integration into the original room-selection flow has not been verified.
+
+
+
+The supplied source is ready for integration, but **full acceptance requires running the original application's tests and build successfully**.
+````
 
 ### 4.4 Every changed file, decided
 
@@ -135,13 +350,21 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `src/availabilityContract.ts` | Added a pure checker, fixed B1/B2, six reason codes and ordered rules. | accept | The rule order, endpoint overlap condition and read-only data match the common contract; T1–T8 and boundary tests pass in the application. |
+| `src/AvailabilityContractPanel.tsx` | Added a start+duration form, editable `now` and blocked status, fixed bookings and a result display. | modify | I changed the title for `invalid_time`, `past_time` and `too_long` from `Unavailable` to `Check your input` so validation errors are distinguishable. |
+| `src/availabilityContract.css` | Added scoped form and result styles with a narrow-screen media query. | accept | It does not alter the legacy CSS globally; the 480 px rule reduces panel spacing. Visual screenshots remain unverified. |
+| `src/availabilityContract.test.ts` | Added T1–T8 plus ten boundary and priority tests. | accept | The tests run under the actual Vitest setup alongside the 38 legacy tests; all 56 pass. |
+| `src/App.tsx` | The assistant's README instructed adding the panel to the existing multi-room page. | modify | I mounted the supplied panel as the single visible page, since the shared contract and `AGENTS.md` require one fictional room; the old multi-room UI would conflict with that scope. |
+| Patch `README.md` | Supplied integration instructions and limitations. | reject | The course `week-12/README.md` is read-only; I reviewed these instructions but did not overwrite it. |
+
+The supplied ZIP is `smart-campus-contract-patch.zip`. I did not count the assistant's claimed independent 8/8 checks as an application result. In the real application, `npx vitest run` passed 56/56 tests and `npm run build` succeeded.
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+
+The supplied CSS keeps the form in one column and reduces panel spacing below 480 px, targeting a 375 px screen. The development server returned HTTP 200. `code-desktop.png` and `code-narrow.png` have not been captured: the permission request to launch local headless Chrome for screenshots was rejected (`rejected by user`). Browser rendering and visual layout are therefore not yet verified.
 
 ---
 
