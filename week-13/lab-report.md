@@ -145,10 +145,24 @@ The regression test (file and test name):
 
 <!-- e.g. src/request.test.ts, "C3: 121 minutes is too_long and says the limit". Write below this line -->
 
+`app/project/src/availabilityContract.test.ts` — "C3 explains the limit, requested duration and corrective action for 121 minutes".
+
 The test command and its **real** output on the branch:
 
 ```text
-(paste here)
+PS C:\Users\Acer\Desktop\SE\week-13\app\project> npx vitest run
+00:12:06 [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+00:12:06 [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+Both esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
+
+ RUN  v4.1.12 C:/Users/Acer/Desktop/SE/week-13/app/project
+
+
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
+   Start at  00:12:06
+   Duration  500ms (transform 250ms, setup 0ms, import 351ms, tests 47ms, environment 0ms)
+
 ```
 
 ### 5.3 Before and after
