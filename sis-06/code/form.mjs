@@ -1,6 +1,11 @@
 import { checkAvailability } from "./availability.mjs";
 
 const form = document.querySelector("#session");
+const resultPanel = document.getElementById("result");
+form.addEventListener("input", () => {
+  resultPanel.hidden = true;
+});
+
 form.addEventListener("submit", event => {
   event.preventDefault();
   const fields = form.elements;
@@ -13,5 +18,5 @@ form.addEventListener("submit", event => {
   for (const [field, value] of Object.entries(result)) {
     document.getElementById(field).textContent = String(value);
   }
-  document.getElementById("result").hidden = false;
+  resultPanel.hidden = false;
 });
