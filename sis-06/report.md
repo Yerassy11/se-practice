@@ -399,19 +399,21 @@ I would keep the JavaScript version for Room A-101. Both versions passed all eig
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | After I changed the start time, the form still showed the result for the previous session (#1). A malformed start time and a session ending after midnight also produced the same generic advice (#2). |
+| Fixes | I hide the old result as soon as an input changes. The next submission displays a fresh result. Each time-validation failure now gives a specific instruction while keeping the same invalid_time code. |
+| Remaining limitations | The HTML displays B1 and B2 from one copy of the schedule, while the JavaScript checks another (#3). Updating just one copy could make the displayed times disagree with the availability result. |
+| Residual security risks | The browser trusts the current time and room status I enter. Someone using the form can change either value and show a misleading availability result. The check is suitable for the fictional schedule used in this project. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
+
+I would release the JavaScript version for the fictional Room A-101 schedule. It passed all eight test cases, including the overlap with B1 in T2 and the session ending exactly when B2 starts in T7. My release condition applies whenever I change the schedule: I will compare both booking intervals in the HTML and JavaScript, then rerun the overlap and boundary checks before publishing the change.
 
 ---
 
@@ -425,7 +427,14 @@ I would keep the JavaScript version for Room A-101. Both versions passed all eig
 
 <!-- Write your reflection below this line -->
 
-**Next improvement:**
+
+AI helped me connect the HTML button 'Check availability' to the checkAvailability function. Now the event listener receives the entered time and duration values, passes them to the function, and displays the result on the page.
+
+One of the comments in the review, which required a separate check, concerned the behavior of the user interface when the entered time is changed, since the previous result might remain visible on the screen.
+
+To check the logic in Google Sheets, I left the duration and room status unchanged and only changed the start time to check the app’s functionality and possible issues. With a duration of 60 minutes, the current time being 09:00, and the roomBlocked status set to “no,” the 11:30 slot fit perfectly between the existing bookings. However, moving the start time to 10:30 resulted in an overlap with booking B1, and the status message correctly indicated this specific conflict.
+
+**Next improvement:** I will store B1 and B2 in one schedule and use it both to display the booking times and to check proposed sessions for overlaps.
 
 ---
 
@@ -437,25 +446,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT, 2026-12-08 |
+| Exact model | Astra 6 |
+| Prompt (summary) | I asked for an HTML form connected to checkAvailability, two browser checks and a screenshot. |
+| Output I used | I used the form, its submit handler and the screenshot of the conflict with B1. |
+| Problems I found in it | After a successful check, editing the start time left the previous result visible until the next submission. |
+| Changes I made | I updated the form handler to hide the result when an input changes and display it again after submission. |
+| Verification sources | I compared the browser results for T1 and T2 with §2.3 and checked the edit-and-resubmit sequence in §6.3. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT, 2026-12-08 |
+| Exact model | Astra 6 |
+| Prompt (summary) | I asked for a read-only review of the JavaScript code against §2.3 and T1–T8, covering five review areas. |
+| Output I used | I used the review findings about stale results, generic feedback, duplicate booking data and missing test cases. |
+| Problems I found in it | The review flagged the stale result from source inspection. It left the edit-and-resubmit behavior to be checked separately. |
+| Changes I made | I investigated five findings in §6.2 and fixed the stale result and generic validation messages in §6.3–6.4. |
+| Verification sources | I checked form.mjs and availability.mjs, compared the schedule with index.html, and reran the §5 inputs after the fixes. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -463,4 +472,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | All 22 checks passed. |
