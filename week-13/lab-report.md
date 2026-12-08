@@ -15,7 +15,7 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | | |
 | --- | --- |
 | Starting point (`week-12`, `week-11` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
+| Baseline commit — Part 1, step 5 |  |
 | Stack (language, framework, test runner) | |
 | Test command | |
 | My GitHub username | |
@@ -70,19 +70,21 @@ Both esbuild and oxc options were set. oxc options will be used and esbuild opti
 
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | | |
-| Title | | |
-| Current behaviour | | |
-| Expected behaviour | | |
-| Acceptance criteria | | |
-| Owner (assignee) | | |
-| Labels | | |
-| Status (board column or open / closed) | | |
-| Linked to | | |
+| GitHub number | #18 | #19 |
+| Title | Improve feedback for duration over 120 minutes | Add regression test for 121-minute validation feedback |
+| Current behaviour | For Room A-101 at 11:30 for 121 minutes, the result is `too_long` with “A booking can last at most 120 minutes.” The message omits the entered duration and corrective action. | The existing tests check the duration rule, but do not assert the required 121-minute feedback. |
+| Expected behaviour | The message names the 120-minute limit and the entered 121 minutes, and asks for a shorter duration. The reason code remains `too_long`, with the same availability decision and bookings. | A regression test checks `too_long` and a message mentioning 120 for the 121-minute request. Exactly 120 minutes remains `available`, and bookings stay unchanged. |
+| Acceptance criteria | AC2: duration greater than 0 and at most 120 minutes. AC6: understandable feedback. C3 displays the improved message. C1, C2 and C4–C7 retain their behaviour. | AC2: maximum duration of 120 minutes. AC6: the rejection explains the limit. C3 rejects 121 minutes with clear feedback. C2 permits exactly 120 minutes. |
+| Owner (assignee) | Yerassy11 | Yerassy11 |
+| Labels | enhancement | test |
+| Status (board column or open / closed) | Open | Open |
+| Linked to | #19 links to this issue through “Related to #18”. | #18, through “Related to #18” in the issue body. |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
+
+`evidence/issues.png` shows the GitHub “Assigned to me” issue list with two open issues in Yerassy11/se-practice. Issue #18 has the enhancement label, and issue #19 has the test label. Both issues are assigned to me.
 
 ---
 
