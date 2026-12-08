@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) |  |
-| The feature (one line) | |
+| Application (name, and what it does in one line) | Study Room Planner helps me plan a study session around a fictional room schedule. |
+| The feature (one line) | I can check whether Room A-101 is free for my entire proposed session and see the reason for the result. |
 | Starting version (`new`, or the commit hash of the unchanged starting version) | new |
 | Code-based stack (language, framework) | JavaScript |
 | Low-code platform and plan | Google Sheets |
 | Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | Astra-6|
-| Environment (OS, browser, editor, runtime versions) | Windows 11,Chrome,VisualStudio,|
+| Environment (OS, browser, editor, runtime versions) | Windows 11, Google Chrome 158.0.8127.108, Visual Studio, Node.js v25.6.0 (installed locally) |
 
 ---
 
@@ -31,6 +31,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+As a student planning a study session, I want to know whether I can use Room A-101 for the whole session before I suggest a time to my classmates. A room can be free when I arrive but already booked before I finish. I am starting Study Room Planner from scratch. In my baseline commit (`a932e95`), the code and low-code folders contain only placeholders. I will build both versions from the rules below using fictional data.
+
+I enter a start time, a duration in minutes, the current time and whether the room is blocked. I supply the current time explicitly so I can repeat the same check in JavaScript and Google Sheets. Both versions use two fictional bookings: B1 runs from 10:00 to 11:00 and B2 from 14:00 to 15:00. A session may start as soon as another ends.
+
+I expect a yes or no answer, a reason code and a short message explaining the result. If my session overlaps a booking, I can change the time and check again. Checking a time never creates a reservation or changes either booking. Accounts, payments and external APIs are outside the scope of my project.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +44,29 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A malformed start or current time, a duration that is not a positive whole number, or an end after 24:00 returns `invalid_time`. | invalid input | I try `9:00` in each time field, durations of 0 and 1.5, and 23:30 for 31 minutes. Each must return this code. |
+| AC2 | A start equal to or earlier than now returns `past_time`. | failure | I set now to 09:00 and try 09:00 and 08:59 for 15 minutes. |
+| AC3 | A duration above 120 minutes returns `too_long`. Exactly 120 minutes is allowed if the other checks pass. | normal | With now at 09:00 and the room unblocked, I try 11:00 for 120 and 121 minutes. I expect `available` and `too_long`, respectively. |
+| AC4 | A blocked room returns `room_blocked` once the time and duration checks pass. | failure | I set now to 09:00 and request 11:30 for 30 minutes with blocking enabled. |
+| AC5 | Overlapping either booking returns `overlap`. Touching a booking endpoint is allowed. | normal | With now at 08:00 and blocking off, I try 09:30 and 13:30 for 31 minutes each. Both must overlap. At 30 minutes both must fit. |
+| AC6 | The UI displays `isAvailable`, `reasonCode` and an explanatory `message`. Checking leaves the bookings intact. | normal | I repeat each example below, compare all three fields with the expected result and confirm that B1 and B2 retain their original times. |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | For fictional Room A-101, `start` and `now` are strings in 24-hour `HH:MM` format, from `00:00` to `23:59`. `durationMinutes` is a positive whole number. `roomBlocked` is Boolean (yes/no). `bookings` is the fixed, read-only list B1 10:00–11:00 and B2 14:00–15:00. |
+| Outputs | `isAvailable` is Boolean and true only for `available`. `reasonCode` is the first matching code below. `message` explains the result in plain English. |
+| Rules | I apply the same order in both versions. (1) Return `invalid_time` for malformed times, a non-integer or non-positive duration, or an end later than 24:00. End is start plus duration in minutes. (2) Return `past_time` if start ≤ now. (3) Return `too_long` if duration exceeds 120 minutes. (4) Return `room_blocked` if blocking is on. (5) Return `overlap` if any booking satisfies `start < booking.end` and `end > booking.start`. (6) Otherwise return `available`. |
+| Error feedback | For a rejected request, I expect the message to identify the first failed check and explain the relevant time requirement, duration limit, room block or booking conflict. |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | start 11:00, durationMinutes 120, roomBlocked no, now 09:00 | true, `available`, “Room A-101 is free for the whole session.” |
+| 2 | start 13:30, durationMinutes 31, roomBlocked no, now 09:00 | false, `overlap`, “Your session overlaps booking B2.” |
+| 3 | start 14:00, durationMinutes 30, roomBlocked yes, now 14:00 | false, `past_time`, “Choose a start time later than the current time.” |
 
 ---
 
@@ -143,14 +151,16 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 11:30 for 60 minutes | `available`, true | | | | |
+| T2 | error | 10:30 for 60 minutes | `overlap`, false | | | | |
+| T3 | error | 11:30 for 60 minutes, roomBlocked = yes | `room_blocked`, false | | | | |
+| T4 | invalid | 11:30 for 0 minutes | `invalid_time`, false | | | | |
+| T5 | boundary | 11:30 for 121 minutes | `too_long`, false | | | | |
+| T6 | error | 08:00 for 30 minutes | `past_time`, false | | | | |
+| T7 | boundary | 13:00 for 60 minutes, ending exactly when B2 starts at 14:00 | `available`, true | | | | |
+| T8 | repeated | I run T1 twice in succession with the same inputs. | `available`, true both times. After both checks the list still contains only the original B1 and B2. | | | | |
+
+For all eight cases I use Room A-101, `now = 09:00`, B1 (10:00–11:00) and B2 (14:00–15:00). I set `roomBlocked = no` except in T3.
 
 ---
 
