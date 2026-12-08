@@ -80,19 +80,23 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 | --- | --- | --- |
 | Input validation | availability.mjs | I use `validateTimes` to check both time strings, the duration and the midnight limit. |
 | Core logic | availability.mjs | I use `checkAvailability` to apply the rules in priority order and return the availability, reason code and message. |
-| User-facing output | | |
+| User-facing output | form.mjs | I read the form values, call `checkAvailability` and display its three output fields in the result section of `index.html`. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
-```text
-(paste here)
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m http.server 8765 --bind 127.0.0.1 --directory sis-06/code
 ```
+
+I run this from the repository root and open <http://127.0.0.1:8765/>.
 
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+
+In [my browser demonstration](evidence/code-availability.png), I check 10:30 for 60 minutes with the current time set to 09:00 and the room unblocked. The result shows `false`, `overlap` and a message identifying B1.
 
 ### 3.4 AI prompts, edits and my own decisions
 

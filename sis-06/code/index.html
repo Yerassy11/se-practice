@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Room Planner</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f3f5ef; color: #193c36; font: 16px/1.5 Inter, Arial, sans-serif }
+  main { max-width: 740px; margin: 5vh auto; padding: 0 22px }
+  h1 { font: 42px/1.15 Georgia, serif; margin: 0 0 20px }
+  h2 { font-size: 18px; margin: 0 0 10px }
+  section, form { background: white; border: 1px solid #c9d5ce; border-radius: 10px; padding: 20px; margin: 14px 0 }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 24px; margin: 0 }
+  dt { font-weight: 600 } dd { margin: 0 }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 15px }
+  .fields input { display: block; width: 100%; padding: 8px; border: 1px solid #81958e; border-radius: 4px; font: inherit }
+  .blocked { display: block; margin: 15px 0 }
+  button { background: #23564b; color: white; border: 0; border-radius: 5px; padding: 10px 18px; font: inherit; cursor: pointer }
+  #result { border-left: 5px solid #427363 }
+</style>
+<main>
+  <header>Study Room Planner<h1>Room A-101</h1></header>
+  <section><h2>Existing bookings</h2>
+    <dl><dt>B1</dt><dd>10:00–11:00</dd><dt>B2</dt><dd>14:00–15:00</dd></dl>
+  </section>
+  <form id="session" novalidate>
+    <h2>Proposed session</h2>
+    <div class="fields">
+      <label>Start (HH:MM)<input name="start" value="11:30"></label>
+      <label>Duration (minutes)<input name="durationMinutes" type="number" value="60"></label>
+      <label>Now (HH:MM)<input name="now" value="09:00"></label>
+    </div>
+    <label class="blocked"><input type="checkbox" name="roomBlocked"> Room blocked</label>
+    <button>Check availability</button>
+  </form>
+  <div aria-live="polite"><section id="result" hidden><h2>Result</h2>
+    <dl><dt>isAvailable</dt><dd id="isAvailable"></dd>
+      <dt>reasonCode</dt><dd id="reasonCode"></dd>
+      <dt>message</dt><dd id="message"></dd></dl>
+  </section></div>
+</main>
+<script type="module" src="./form.mjs"></script>
+</html>
