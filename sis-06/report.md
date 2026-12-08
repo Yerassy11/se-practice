@@ -105,9 +105,9 @@ In [my browser demonstration](evidence/code-availability.png), I check 10:30 for
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | I asked the assistant to follow the README up to the next commit. It implemented the JavaScript availability rules. | I wanted to check the rules before adding the form. |
+| 2 | prompt | I asked the assistant to connect an HTML form to `checkAvailability`, check two sessions in the browser and save a screenshot. | I wanted to see the result a student would get after clicking Check availability. |
+| 3 | decision | I chose start times of 11:30 and 10:30 for the browser check. I kept the duration at 60 minutes, set the current time to 09:00 and left the room unblocked. | Changing only the start time lets me see whether the form distinguishes a free session from one that overlaps B1. |
 
 ---
 
