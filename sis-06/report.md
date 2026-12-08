@@ -78,8 +78,8 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
+| Input validation | availability.mjs | I use `validateTimes` to check both time strings, the duration and the midnight limit. |
+| Core logic | availability.mjs | I use `checkAvailability` to apply the rules in priority order and return the availability, reason code and message. |
 | User-facing output | | |
 
 ### 3.2 Build and run
