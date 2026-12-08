@@ -325,10 +325,10 @@ T1-T8: expected reason codes and Booleans passed
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | The B1/B2 schedule, the availability formulas and the result a student relies on to choose a session. |
+| Trust boundaries | A student supplies the requested time and room status. The local checker evaluates those values against a fixed schedule. After the sharing change, editing the live sheet requires permission beyond possession of the link. |
+| Attack surfaces | The form fields, spreadsheet input cells, booking and formula cells, and the Google Drive sharing settings. |
+| Likely misuse | Someone with edit permission could overwrite B1 or replace the result formula with TRUE. A student could then see an occupied room marked available. |
 
 ### 7.2 Inspection
 
@@ -336,24 +336,26 @@ T1-T8: expected reason codes and Booleans passed
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | I traced form values through validation to the three result fields. | ok | A 10,000-character start and a duration of -1 both returned false and invalid_time. A later valid request returned true and available. |
+| Injection or XSS | I inspected the form handler and its output assignments. | ok | `code/form.mjs:19` writes through textContent. Markup supplied as the start time was rejected by the decision function. |
+| Permissions | I checked the local server binding and the worksheet protection in the export. | issue | The server binds to 127.0.0.1. The exported worksheet has no sheet protection, so someone editing the workbook can also overwrite bookings and formulas. |
+| Public sharing | I reviewed General access for the live Google Sheet. | ok | I found that “Anyone with the link” had the Editor role. I removed that permission, so the link alone no longer grants edit access. |
+| Secrets | I searched the application source and workbook XML for common credential markers. | ok | The search found no API key, password, access-token or private-key markers. The workbook package contained no external relationship targets. |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | I inspect source to see how untrusted values reach an operation. | I followed start and duration through `form.mjs` and `availability.mjs` and searched the code for HTML insertion and dynamic evaluation. | The time parser checks length and format. The result is rendered as text. I found no HTML insertion or dynamic evaluation in this path. |
+| DAST | I run the implementation with unusual inputs and observe its actual response. | I invoked the JavaScript decision function in Node.js with markup, a 10,000-character string and a negative duration, then ran T1 as a control. | All three invalid requests returned invalid_time and false. The control returned available and true. This run covered the decision function. |
+| SCA | I identify third-party packages shipped by the application so their versions can be reviewed. | I inspected the module imports, the HTML entry point and the files in `code/`. | No third-party application dependencies. The page loads local modules, and the documented development server uses Python's standard library. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
      user types could reach a model as instructions. Write below this line -->
+
+I used an assistant that could read project files, run local tests and edit the workspace. The code review was read-only. At runtime the form sends its inputs to a local JavaScript function, and the workbook evaluates formulas. Neither implementation sends the student's text to a model. Project text pasted into a future AI review would reach the assistant as review material.
 
 ---
 
