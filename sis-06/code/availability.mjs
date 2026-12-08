@@ -15,12 +15,13 @@ function minutesFromMidnight(time) {
 function validateTimes(start, now, durationMinutes) {
   const startMinutes = minutesFromMidnight(start);
   const nowMinutes = minutesFromMidnight(now);
-  if (startMinutes === null || nowMinutes === null ||
-      !Number.isInteger(durationMinutes) || durationMinutes <= 0) {
-    return null;
+  if (startMinutes === null) return { error: "Enter the start time in HH:MM format (00:00–23:59)." };
+  if (nowMinutes === null) return { error: "Enter the current time in HH:MM format (00:00–23:59)." };
+  if (!Number.isInteger(durationMinutes) || durationMinutes <= 0) {
+    return { error: "Enter a positive whole number of minutes." };
   }
   const endMinutes = startMinutes + durationMinutes;
-  if (endMinutes > 1440) return null;
+  if (endMinutes > 1440) return { error: "Choose a session that ends by midnight." };
   return { startMinutes, nowMinutes, endMinutes };
 }
 
@@ -30,9 +31,7 @@ function result(reasonCode, message) {
 
 export function checkAvailability({ start, now, durationMinutes, roomBlocked }) {
   const times = validateTimes(start, now, durationMinutes);
-  if (!times) {
-    return result("invalid_time", "Use HH:MM times and a positive whole number of minutes ending by midnight.");
-  }
+  if (times.error) return result("invalid_time", times.error);
   const { startMinutes, nowMinutes, endMinutes } = times;
   if (startMinutes <= nowMinutes) {
     return result("past_time", "Choose a start time later than the current time.");
