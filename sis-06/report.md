@@ -365,10 +365,10 @@ I used an assistant that could read project files, run local tests and edit the 
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 20 | 8 |
+| Implementation | 36 | 15 |
+| Debugging | 19 | 10 |
+| Testing | 9 | 8 |
 
 ### 8.2 Comparison matrix
 
@@ -376,18 +376,20 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 8/8 | I checked the JavaScript function in Node.js and recalculated the exported workbook locally. The Google Sheets screenshots also confirm T1 and T2 (§4.2 and §5). |
+| Customization | I can give separate instructions for a malformed start, a malformed current time, a bad duration and an end after midnight. | B8 chooses the reason code. B9 looks up its message, so all invalid_time cases use the same advice. | The four JavaScript messages appear in the §6.4 re-test. The worksheet maps invalid_time to one entry in A13:B18. |
+| Maintainability | The booking times appear in both the HTML schedule and the JavaScript array. I have to keep those copies in sync. | The overlap formula reads the same D2:F3 booking rows that I see on the sheet. | Finding #3 documents the duplicate in the code version. E10 references the displayed booking times in the workbook. |
+| Security controls | The server binds to localhost and the form writes messages with textContent. | I removed link-based editing. Anyone editing a copy of the unprotected XLSX can still overwrite a formula. | §7.2 records the server binding, the output assignment and the difference between sharing permissions and worksheet protection. |
+| Portability / versioning | I can run the browser version from a local Python server and review individual source changes in Git. | I can open the XLSX in Google Sheets. To inspect a formula change, I need to open or unpack the workbook. | The run command is in §3.2, the source diffs are in §6.3–6.4 and the workbook is in lowcode/. |
+| Cost | The local version uses a browser and Python's standard library and requires no paid hosting. | I used the free Google account plan. | The command in §3.2 runs a local server. §4.1 records the Sheets plan. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+
+I would keep the JavaScript version for Room A-101. Both versions passed all eight tests, and Google Sheets took me 41 minutes compared with 84 for JavaScript. I still prefer JavaScript because it is widely used for browser applications and I find it easier to trace and fix errors in the code. For example, I changed the validation function so that a student who enters 9:00 sees exactly which time field needs correction.
 
 ---
 
