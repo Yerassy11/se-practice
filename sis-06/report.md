@@ -159,16 +159,18 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | 11:30 for 60 minutes | `available`, true | | | | |
-| T2 | error | 10:30 for 60 minutes | `overlap`, false | | | | |
-| T3 | error | 11:30 for 60 minutes, roomBlocked = yes | `room_blocked`, false | | | | |
-| T4 | invalid | 11:30 for 0 minutes | `invalid_time`, false | | | | |
-| T5 | boundary | 11:30 for 121 minutes | `too_long`, false | | | | |
-| T6 | error | 08:00 for 30 minutes | `past_time`, false | | | | |
-| T7 | boundary | 13:00 for 60 minutes, ending exactly when B2 starts at 14:00 | `available`, true | | | | |
-| T8 | repeated | I run T1 twice in succession with the same inputs. | `available`, true both times. After both checks the list still contains only the original B1 and B2. | | | | |
+| T1 | normal | 11:30 for 60 minutes | `available`, true | true, `available` | PASS | true, `available` | PASS |
+| T2 | error | 10:30 for 60 minutes | `overlap`, false | false, `overlap` (B1) | PASS | false, `overlap` (B1) | PASS |
+| T3 | error | 11:30 for 60 minutes, roomBlocked = yes | `room_blocked`, false | false, `room_blocked` | PASS | false, `room_blocked` | PASS |
+| T4 | invalid | 11:30 for 0 minutes | `invalid_time`, false | false, `invalid_time` | PASS | false, `invalid_time` | PASS |
+| T5 | boundary | 11:30 for 121 minutes | `too_long`, false | false, `too_long` | PASS | false, `too_long` | PASS |
+| T6 | error | 08:00 for 30 minutes | `past_time`, false | false, `past_time` | PASS | false, `past_time` | PASS |
+| T7 | boundary | 13:00 for 60 minutes, ending exactly when B2 starts at 14:00 | `available`, true | true, `available` | PASS | true, `available` | PASS |
+| T8 | repeated | I run T1 twice in succession with the same inputs. | `available`, true both times. After both checks the list still contains only the original B1 and B2. | true, `available` twice. B1 and B2 retained their original times. | PASS | true, `available` twice. B1 and B2 retained their original times. | PASS |
 
 For all eight cases I use Room A-101, `now = 09:00`, B1 (10:00–11:00) and B2 (14:00–15:00). I set `roomBlocked = no` except in T3.
+
+I tested the JavaScript function in Node.js and recalculated the formulas in the exported XLSX locally with the artifact-tool spreadsheet engine. Both returned the same Boolean, reason code and message in each case. The screenshots in §4.2 also confirm T1 and T2 directly in Google Sheets. For T8, I compared the bookings before and after the two consecutive checks.
 
 ---
 
