@@ -180,18 +180,35 @@ I tested the JavaScript function in Node.js and recalculated the formulas in the
 
 How you made sure the assistant made no automatic changes, and what it was given:
 
-<!-- Write below this line -->
+I gave Codex the JavaScript version, the contract in §2.3 and T1–T8 in §5. I requested a read-only review in chat. Git status showed the same pre-existing untracked package-lock.json before and after the review.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+вот мой промпт"I want you to conduct a full review of my JavaScript version of the Study Room Planner in sis-06/code/. Compare the behavior with the contract in §2.3 of sis-06/report.md, and the test coverage with the T1–T8 scenarios in §5.\
+\
+Work in read‑only mode. Respond in the chat. Do not create or modify files, do not apply any fixes.\
+\
+Consider all five areas: correctness, security, maintainability, testing, and error handling. Trace the path of the request from the input in the HTML form to the result on the screen. In particular, check which message the student will receive if the request violates two rules at once.\
+\
+Give me a numbered list of comments for my self-review. For each, specify the area, file, and function or string, the expected behavior, the possible problem, and the way to check it. Where the output depends on the browser’s behavior or the test run, explicitly indicate what else needs to be checked. If no specific problems are visible in any area, state that.",сделай то что требуется по readme
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+The JavaScript rule order matches §2.3. For the report’s example with start = now = 14:00, duration 30, and the room blocked, I ran checkAvailability in Node.js. It returned false, past_time, and “Choose a start time later than the current time.” The form writes that message directly to the result panel. The main issues I found concern the feedback a student sees and what T1–T8 can establish about the interface.
+
+The request starts in index.html. The submit handler reads start and now as strings, duration through valueAsNumber, and room status through checked. It passes those values to checkAvailability, writes the three returned fields using textContent, and reveals the result. [Form handler (line 4)](C:/Users/Acer/Desktop/SE/sis-06/code/form.mjs:4)
+1. Correctness — a previous result can appear to describe an edited request. After a successful check, the result panel stays visible. The handler updates it only on submission. A student can change the start from 11:30 to 10:30 and see available beside inputs that overlap B1. The expected interface behavior is to make clear which inputs the visible result describes. Browser check: submit T1, change only the start to 10:30, and inspect the panel before pressing the button again. This interaction was identified from the source and still needs visual verification. [Result display (line 13)](C:/Users/Acer/Desktop/SE/sis-06/code/form.mjs:13)
+2. Failure handling — distinct input errors produce the same advice. validateTimes returns null for malformed times, invalid durations, and sessions ending after midnight. The resulting invalid_time code is correct, but the message lists all the requirements together. It does not tell the student whether to correct the start, current time, or duration. Check: compare start = 9:00, duration 30, with start = 23:30, duration 31, holding now = 09:00. I ran both and got the same message. This is a feedback-specificity issue under §2.3. [Validation (line 15)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:15) · [Message selection (line 33)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:33)
+3. Maintainability — the displayed schedule and the decision logic have separate copies of B1/B2. The two copies currently agree. A future change to only one would let the page display one schedule while judging requests against another. Check: compare the HTML’s B1 10:00–11:00 and B2 14:00–15:00 with the module’s minute ranges 600–660 and 840–900. Both definitions must be inspected to verify a single schedule. [Displayed bookings (line 24)](C:/Users/Acer/Desktop/SE/sis-06/code/index.html:24) · [Bookings used by the rules (line 1)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:1)
+4. Testing — T1–T8 exercise individual rejection codes but leave rule priority untested. A change that checks overlap before blocking could still pass T2 and T3 because neither combines both conditions. Check: use 10:30, duration 30, now = 09:00, blocked yes. I observed room_blocked and “Room A-101 is blocked.” I also tried 23:30 for 121 minutes and observed invalid_time: crossing midnight takes priority over too_long. Both results agree with the contract. [Rule order (line 31)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:31)
+5. Testing — the suite covers one side of several boundaries. T5 checks 121 minutes, while exactly 120 is also important. T7 checks ending when B2 starts, while starting when B1 ends exercises the other overlap comparison. Check: 11:00 for 120 minutes covers both missing edges in one request. I observed available. I also observed available for 23:30 plus 30 minutes and invalid_time for 31. These are gaps in the recorded T1–T8 suite; the current function produced the expected results. [Duration rule (line 40)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:40) · [Overlap comparison (line 46)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:46)
+6. Failure handling — the form has no visible fallback if its module fails to load. The button is active in the initial HTML, but form.mjs supplies both the click behavior and the call that prevents ordinary form submission. A student should be able to distinguish a processing failure from an availability decision. Browser check: with JavaScript disabled for the local page, reload and press Check availability. Inspect whether the page navigates and whether it explains why no result appears. This is a source-based finding; I did not run the browser failure scenario. [Form and button (line 26)](C:/Users/Acer/Desktop/SE/sis-06/code/index.html:26) · [Module entry point (line 42)](C:/Users/Acer/Desktop/SE/sis-06/code/index.html:42)
+7. Security — the reviewed output path handles results as plain text. The expected behavior is for typed input to remain data. The time parser accepts a strict HH:MM format, the overlap message uses a fixed booking ID, and the UI assigns output through textContent. I found no concrete injection issue along this path. Check: enter hello as the start time and inspect the result. The expected code is invalid_time, with the application’s validation message. [Time parser (line 6)](C:/Users/Acer/Desktop/SE/sis-06/code/availability.mjs:6) · [Output assignment (line 14)](C:/Users/Acer/Desktop/SE/sis-06/code/form.mjs:14)
+
+The review was read-only. Git status was identical before and after, including the pre-existing untracked package-lock.json.
 ```
 
 ### 6.2 The findings, investigated
@@ -202,46 +219,102 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Editing a checked session left the previous result visible. | correctness | I submitted T1, changed the start to 10:30 and dispatched an input event to the form handler. | confirmed | `code/form.mjs:4` (before fix). The panel still showed `available` for the edited inputs. |
+| 2 | Different validation failures gave identical advice. | failure handling | I tried 9:00 for 30 minutes and 23:30 for 31 minutes. | confirmed | `code/availability.mjs:34` (before fix). Both returned `invalid_time` with the same message listing all requirements. |
+| 3 | The schedule is defined twice. | maintainability | I compared the displayed times with the minute ranges in the booking array. | confirmed | `code/index.html:24` and `code/availability.mjs:2` agree on B1/B2, but changing either copy alone would leave the other stale. |
+| 4 | The suite misses precedence between blocking and overlap. | testing | I compared T2 and T3, then checked 10:30 for 30 minutes with blocking on. | confirmed | T2 and T3 isolate each rule. The combined case returned `room_blocked` as required. |
+| 5 | The suite misses the allowed 120-minute limit and a start exactly at the end of B1. | testing | I checked 11:00 for 120 minutes and compared it with T5 and T7. | confirmed | The result was `available`. T5 checks 121 minutes and T7 ends at the start of B2. |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #1
 
-**What I changed, and why:**
+**What I changed, and why:** I hide the previous result whenever a form input changes. Submitting again displays the result for the edited session.
 
-The diff (`git diff`), or `not feasible` and why:
+```diff
+diff --git a/sis-06/code/form.mjs b/sis-06/code/form.mjs
+index 46ecef2..2d2e702 100644
+--- a/sis-06/code/form.mjs
++++ b/sis-06/code/form.mjs
+@@ -1,6 +1,11 @@
+ import { checkAvailability } from "./availability.mjs";
 
-```text
-(paste here)
+ const form = document.querySelector("#session");
++const resultPanel = document.getElementById("result");
++form.addEventListener("input", () => {
++  resultPanel.hidden = true;
++});
++
+ form.addEventListener("submit", event => {
+   event.preventDefault();
+   const fields = form.elements;
+@@ -13,5 +18,5 @@ form.addEventListener("submit", event => {
+   for (const [field, value] of Object.entries(result)) {
+     document.getElementById(field).textContent = String(value);
+   }
+-  document.getElementById("result").hidden = false;
++  resultPanel.hidden = false;
+ });
 ```
 
-The re-test (the real output, or the T-cases run again and their results):
+I dispatched submit, input and submit events to the actual handler with a lightweight Node test harness. The columns show event, panel hidden, and stored reason code.
 
 ```text
-(paste here)
+submit false available
+input true available
+submit false overlap
 ```
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #2
 
-**What I changed, and why:**
+**What I changed, and why:** I kept the invalid_time code and gave each validation failure its own message so I can tell which input to correct.
 
-The diff (`git diff`), or `not feasible` and why:
+```diff
+diff --git a/sis-06/code/availability.mjs b/sis-06/code/availability.mjs
+index ab3bb2b..ae5b8fa 100644
+--- a/sis-06/code/availability.mjs
++++ b/sis-06/code/availability.mjs
+@@ -15,12 +15,13 @@ function minutesFromMidnight(time) {
+ function validateTimes(start, now, durationMinutes) {
+   const startMinutes = minutesFromMidnight(start);
+   const nowMinutes = minutesFromMidnight(now);
+-  if (startMinutes === null || nowMinutes === null ||
+-      !Number.isInteger(durationMinutes) || durationMinutes <= 0) {
+-    return null;
++  if (startMinutes === null) return { error: "Enter the start time in HH:MM format (00:00–23:59)." };
++  if (nowMinutes === null) return { error: "Enter the current time in HH:MM format (00:00–23:59)." };
++  if (!Number.isInteger(durationMinutes) || durationMinutes <= 0) {
++    return { error: "Enter a positive whole number of minutes." };
+   }
+   const endMinutes = startMinutes + durationMinutes;
+-  if (endMinutes > 1440) return null;
++  if (endMinutes > 1440) return { error: "Choose a session that ends by midnight." };
+   return { startMinutes, nowMinutes, endMinutes };
+ }
 
-```text
-(paste here)
+@@ -30,9 +31,7 @@ function result(reasonCode, message) {
+
+ export function checkAvailability({ start, now, durationMinutes, roomBlocked }) {
+   const times = validateTimes(start, now, durationMinutes);
+-  if (!times) {
+-    return result("invalid_time", "Use HH:MM times and a positive whole number of minutes ending by midnight.");
+-  }
++  if (times.error) return result("invalid_time", times.error);
+   const { startMinutes, nowMinutes, endMinutes } = times;
+   if (startMinutes <= nowMinutes) {
+     return result("past_time", "Choose a start time later than the current time.");
 ```
 
-The re-test (the real output, or the T-cases run again and their results):
+I checked a malformed start, a malformed current time, zero minutes and an end after midnight, then reran the §5 inputs.
 
 ```text
-(paste here)
+invalid_time Enter the start time in HH:MM format (00:00–23:59).
+invalid_time Enter the current time in HH:MM format (00:00–23:59).
+invalid_time Enter a positive whole number of minutes.
+invalid_time Choose a session that ends by midnight.
+T1-T8: expected reason codes and Booleans passed
 ```
 
 ---
