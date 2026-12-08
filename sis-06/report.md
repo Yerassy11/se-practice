@@ -17,7 +17,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | The feature (one line) | I can check whether Room A-101 is free for my entire proposed session and see the reason for the result. |
 | Starting version (`new`, or the commit hash of the unchanged starting version) | new |
 | Code-based stack (language, framework) | JavaScript |
-| Low-code platform and plan | Google Sheets |
+| Low-code platform and plan | Google Sheets, free Google account plan |
 | Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | Astra-6|
 | Environment (OS, browser, editor, runtime versions) | Windows 11, Google Chrome 158.0.8127.108, Visual Studio, Node.js v25.6.0 (installed locally) |
@@ -117,10 +117,10 @@ In [my browser demonstration](evidence/code-availability.png), I check 10:30 for
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets |
+| Plan (`free` and its name) | Free Google account plan |
+| Built-in AI used? (`no` / `yes`: what it generated) | No. I used Codex to prepare the workbook and checked it in Google Sheets. |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `Study Room Planner.xlsx` contains the schedule, inputs and formulas. |
 
 ### 4.2 Configuration
 
@@ -128,22 +128,26 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | On the Room A-101 sheet, I enter start and now as text in B2 and B4, duration in minutes in B3, and yes or no for roomBlocked in B5. |
+| Rules | B8 returns the first matching code in this order: invalid_time, past_time, too_long, room_blocked, overlap, available. |
+| Outputs | I read isAvailable in B7, reasonCode in B8 and the message in B9. For overlap, the message includes the booking ID. |
+| Sample data | D2:F3 holds B1 (10:00–11:00) and B2 (14:00–15:00). I use the same schedule for every check. |
+| Expressions | E7:E9 calculate start, current and end minutes. E10 compares the session against each booking using strict inequalities. B7 tests whether B8 equals "available", and B9 uses VLOOKUP to select the matching message. |
+
+With now at 09:00 and the room unblocked, I checked two 60-minute sessions. [Starting at 11:30](evidence/lowcode-available.png) returned `available`. [Starting at 10:30](evidence/lowcode-availability.png) returned `overlap` and identified B1.
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| Automatic time formatting can hide the difference between 9:00 and 09:00. | I keep B2 and B4 in plain-text format. The formulas check the two-digit hours and minutes before using them. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
+
+I use a fictional room and two fixed bookings. I supply the current time and room status manually so I can repeat each case. Google Sheets calculates the availability result from those inputs.
 
 ---
 
