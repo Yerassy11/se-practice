@@ -71,7 +71,7 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
 
   // Rule 3: maximum 120 minutes (120 itself is accepted).
   if (duration > 120) {
-    return unavailable('too_long', 'A booking can last at most 120 minutes.');
+    return unavailable('too_long', `You requested ${duration} minutes. The maximum is 120 minutes. Please choose 120 minutes or less.`);
   }
 
   // Rule 4: blocked rooms are always unavailable.

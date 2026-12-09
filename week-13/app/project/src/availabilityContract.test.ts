@@ -44,6 +44,19 @@ describe('Smart Campus fixed contract T1–T8', () => {
 });
 
 describe('contract boundary and priority regression tests', () => {
+  it('C3 explains the limit, requested duration and corrective action for 121 minutes', () => {
+    const result = checkAvailability({ ...base(), durationMinutes: 121 });
+    expect(result.reasonCode).toBe('too_long');
+    expect(result.isAvailable).toBe(false);
+    expect(result.message).toContain('120');
+    expect(result.message).toContain('121');
+    expect(result.message).toContain('Please choose 120 minutes or less.');
+  });
+  it('C2 keeps a 120-minute session at 11:30 available', () => {
+    const result = checkAvailability({ ...base(), durationMinutes: 120 });
+    expect(result.reasonCode).toBe('available');
+    expect(result.isAvailable).toBe(true);
+  });
   it('accepts 120 minutes', () => {
     expect(checkAvailability({ ...base(), start: '11:00', durationMinutes: 120 }).reasonCode).toBe('available');
   });
