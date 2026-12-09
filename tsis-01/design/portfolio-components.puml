@@ -1,0 +1,22 @@
+@startuml
+title Static portfolio build and deployment
+left to right direction
+package "Local build" {
+  component "React page components" as Pages
+  artifact "Translations: kk / ru / en" as Lang
+  artifact "Verified project records" as Data
+  component "Static page generator" as Build
+  Build --> Pages : render pages
+  Build --> Lang : read localized text
+  Build --> Data : read approved projects
+}
+node "InfinityFree - htdocs" {
+  artifact "Localized HTML pages" as HTML
+  artifact "CSS, images and filter script" as Assets
+}
+Build --> HTML : generate and deploy
+Build --> Assets : package and deploy
+node "Visitor browser" as Browser
+Browser --> HTML : HTTPS page navigation
+Browser --> Assets : HTTPS asset requests
+@enduml

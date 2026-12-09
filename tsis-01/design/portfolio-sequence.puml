@@ -1,0 +1,23 @@
+@startuml
+title Browsing localized project pages
+actor Visitor
+participant Browser
+participant "InfinityFree static hosting" as Host
+Visitor -> Browser : Open /ru/projects/
+Browser -> Host : GET /ru/projects/ over HTTPS
+Host --> Browser : Russian HTML with project details
+Browser --> Visitor : Show all verified projects
+opt Filter enabled in browser
+  Visitor -> Browser : Select technology
+  Browser -> Browser : Filter rendered cards locally
+  alt Matching projects
+    Browser --> Visitor : Show matching cards
+  else No matches
+    Browser --> Visitor : Localized empty state and reset control
+  end
+end
+Visitor -> Browser : Open a project detail; select KK
+Browser -> Host : GET /kk/projects/
+Host --> Browser : Kazakh HTML with same project IDs
+Browser --> Visitor : Open equivalent detail using link fragment
+@enduml
