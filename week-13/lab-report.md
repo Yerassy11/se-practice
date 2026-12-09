@@ -131,13 +131,15 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | ID | Input | Expected | Before: observed | After: observed | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
+| C1 | start 11:30, duration 0 | `invalid_time` | `invalid_time`; Enter valid HH:MM times and a positive whole-minute duration that ends by 24:00. | `invalid_time`; Enter valid HH:MM times and a positive whole-minute duration that ends by 24:00. | PASS |
+| C2 | start 11:30, duration 120 | `available` | `available`; Room A-101 is available 11:30-13:30. | `available`; Room A-101 is available 11:30-13:30. | PASS |
+| C3 | start 11:30, duration 121 | `too_long`; the new message names 120 and 121 and asks for a shorter duration. | `too_long`; A booking can last at most 120 minutes. | `too_long`; You requested 121 minutes. The maximum is 120 minutes. Please choose 120 minutes or less. | PASS |
+| C4 | start 10:30, duration 60 | `overlap` | `overlap`; Overlaps the booking 10:00-11:00. | `overlap`; Overlaps the booking 10:00-11:00. | PASS |
+| C5 | start 11:30, duration 60, blocked yes | `room_blocked` | `room_blocked`; Room A-101 is blocked. | `room_blocked`; Room A-101 is blocked. | PASS |
+| C6 | start 13:00, duration 60 | `available` | `available`; Room A-101 is available 13:00-14:00. | `available`; Room A-101 is available 13:00-14:00. | PASS |
+| C7 | After C1–C6 | `unchanged`; B1 10:00–11:00 and B2 14:00–15:00 | `unchanged`; exactly B1 10:00–11:00 and B2 14:00–15:00 | `unchanged`; exactly B1 10:00–11:00 and B2 14:00–15:00 | PASS |
+
+For C1–C6 I used Room A-101 and now = 09:00, with blocked = no except in C5. Before refers to baseline `10d47b3`; after refers to `ccf9d09` on `fix/duration-feedback`.
 
 ### 5.2 The suite on the branch
 
