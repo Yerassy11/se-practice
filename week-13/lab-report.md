@@ -1,8 +1,8 @@
 # Week 13 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Khudaibergen Yerassyl
+**Group:** Monday 16:00-19:00
+**Date:** 2026-12-09
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -14,15 +14,15 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Starting point (`week-12`, `week-11` or `new`) | |
-| Baseline commit — Part 1, step 5 |  |
-| Stack (language, framework, test runner) | |
-| Test command | |
-| My GitHub username | |
-| My reviewer's GitHub username (reviews my PR) | |
-| The classmate whose PR I review (GitHub username) | |
-| AI chat for Parts 7–8 (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
+| Starting point (`week-12`, `week-11` or `new`) | week-12 |
+| Baseline commit — Part 1, step 5 | 10d47b3 |
+| Stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
+| Test command | `npx vitest run` from `week-13/app/project` |
+| My GitHub username | Yerassy11 |
+| My reviewer's GitHub username (reviews my PR) | ZhagiparIIDidar |
+| The classmate whose PR I review (GitHub username) | ZhagiparIIDidar |
+| AI chat for Parts 7–8 (tool) | ChatGPT |
+| Its exact model (with its version, or `not displayed`) | Astra-6 |
 
 ---
 
@@ -32,15 +32,19 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Setup command in `app/README.md` | |
-| Test command in `app/README.md` | |
-| What `app/.gitignore` excludes | |
+| Setup command in `app/README.md` | From the repository root, `cd week-13/app/project`, then `npm ci`. |
+| Test command in `app/README.md` | `npx vitest run` from `week-13/app/project`. |
+| What `app/.gitignore` excludes | node_modules/, dist/, coverage/, .env and .env.* (except .env.example), .venv/, __pycache__/ and *.pyc. |
+
+Baseline `10d47b3` contains the original application and .gitignore. I added app/README.md afterwards while completing this section.
 
 The output of `git check-ignore -v week-13/app/.env week-13/app/<your generated folder>`, from the
 repository root:
 
 ```text
 week-13/app/.gitignore:4:.env   week-13/app/.env
+week-13/app/.gitignore:1:node_modules/	week-13/app/project/node_modules/
+week-13/app/.gitignore:2:dist/	week-13/app/project/dist/
 ```
 
 ### 2.2 The baseline tests
@@ -94,8 +98,8 @@ Both esbuild and oxc options were set. oxc options will be used and esbuild opti
 
 | | |
 | --- | --- |
-| Branch name | |
-| Created from | |
+| Branch name | fix/duration-feedback |
+| Created from | week-13 at cc49d30, after baseline 10d47b3 and the issue documentation commit |
 
 ### 4.2 Its commits
 
@@ -103,22 +107,22 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| 05a9615 | Explain duration limit and corrective action (#18) | #18 |
+| ccf9d09 | Add C3 feedback regression and C2 boundary tests (#19) | #19 |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| project/src/availabilityContract.ts | I changed the too_long message to include the entered duration, the 120-minute limit and corrective advice. | #18 |
+| project/src/availabilityContract.test.ts | I added C3 assertions for the code, Boolean and message, plus C2 for an available 120-minute session at 11:30. | #19 |
 
 ### 4.4 The message, before and after
 
 | | Message for 11:30, 121 min |
 | --- | --- |
-| Before (baseline) | |
-| After (branch) | |
+| Before (baseline) | A booking can last at most 120 minutes. |
+| After (branch) | You requested 121 minutes. The maximum is 120 minutes. Please choose 120 minutes or less. |
 
 ---
 
@@ -170,6 +174,8 @@ Both esbuild and oxc options were set. oxc options will be used and esbuild opti
 ### 5.3 Before and after
 
 <!-- What evidence/before.png and evidence/after.png show. Write below this line -->
+
+Both screenshots show Room A-101 at 11:30 for 121 minutes, with now set to 09:00 and room blocking disabled. In `evidence/before.png`, the result is too_long with “A booking can last at most 120 minutes.” In `evidence/after.png`, the code is still too_long, and the message reads “You requested 121 minutes. The maximum is 120 minutes. Please choose 120 minutes or less.” Both screenshots show B1 10:00–11:00 and B2 14:00–15:00.
 
 ---
 
