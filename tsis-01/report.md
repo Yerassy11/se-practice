@@ -16,9 +16,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Vibe-coding platform and plan (`free` and its name) | free E-Site |
 | Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | Astra-6 |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | React, TypeScript, Vite, CSS with Tailwind tooling, Lucide React and static HTML generation. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
-| Hosting (InfinityFree, the subdomain) | |
+| Hosting (InfinityFree, the subdomain) | InfinityFree, https://yerassyl-portfolio.freehosting.dev/ |
 
 ---
 
@@ -119,7 +119,7 @@ This is the planned inventory. In the language columns, `planned` means the tran
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Home — introduction, public display name and links to Projects and Contact | planned | planned | planned | Owner's chosen name and original introduction | Publish after the owner approves the wording and name. |
-| About — university, major and previous school | planned | planned | planned | Owner's education history, described in their own words | Verify accuracy and clear each detail for public display. |
+| About — university, major and School No. 114 | planned | planned | planned | Owner's education history, described in their own words | Verify accuracy and clear each detail for public display. |
 | About — completed subjects, skills and achievements | planned | planned | planned | Owner's coursework and verified examples | Use original summaries; keep grade records and certificates offline. |
 | About — interests, hobbies and future goals | planned | planned | planned | Owner's personal account | Owner chooses the details and reviews all translations. |
 | Projects — titles, descriptions, individual contributions, technologies and outcomes | planned | planned | planned | Owner's project notes; identify collaborators' contributions where applicable | Generate localized pages from approved records. Obtain permission before naming anyone else. |
@@ -140,7 +140,7 @@ These are release decisions. Public entries are eligible for publication once th
 | --- | --- | --- |
 | Public display name | public | Publish only the name the owner chooses and approves. |
 | University and major | public | Give academic context after the owner verifies both facts. |
-| Previous school | public | Use only the owner-approved school description. |
+| Previous school | public | School No. 114, supplied and approved for publication by the owner. |
 | Skills, subjects and achievements | public | Include only verified summaries cleared for publication. |
 | Interests, hobbies and future goals | public | Limit the biography to details the owner chooses to share. |
 | Verified project descriptions and links | public | Demonstrate the owner's contribution using approved, publicly shareable work. |
@@ -159,10 +159,12 @@ Controls below are planned for implementation and release review.
 | Oversharing | A screenshot, project record or linked repository could reveal a student ID, grade or another person's name. | Inspect images, metadata, links and the published project catalogue against §3.2. Crop private details and obtain consent for identifiable third parties. |
 | Copyright | A project preview could contain a photograph or icon whose licence excludes republication. | Check the original source for each reused asset, record the rights holder and licence, and give the required credit. Replace assets with unclear rights. |
 | False claims | An AI draft could invent an achievement or credit the owner with a teammate's work. | Compare each claim with coursework or project history and describe the owner's specific contribution in all three versions. |
-| AI-generated bias | A translation could introduce a gender assumption or change the meaning of an education or career description. | Compare kk, ru and en against the owner's intended meaning and revise stereotyped or misleading wording before release. |
+| Bias in generated text (AI-generated bias) | A translation could introduce a gender assumption or change the meaning of an education or career description. | Compare kk, ru and en against the owner's intended meaning and revise stereotyped or misleading wording before release. |
 | Account security | A leaked hosting credential could let someone replace the public portfolio. | Use unique passwords, enable two-factor authentication where supported, and check commits and screenshots for credentials before sharing. |
 
 ### 3.4 Contact method
+
+The site links to the owner-approved GitHub and LinkedIn profiles for professional contact. Visitors can choose a platform without entering personal information into this portfolio. No phone number or home address is published.
 
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
 
@@ -239,26 +241,35 @@ Versions are pinned in package.json and package-lock.json. Installation was veri
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 99ea9f6
+
 
 The exact initial prompt:
 
 ```text
-(paste here)
+My name is Khudaibergen Yerassyl,19 years old.  Backend Developer | AI & LLM Engineering
+I'm a Backend Developer specializing in Python and FastAPI, with additional experience in Go and Django. My interests lie in building scalable backend architectures and integrating AI-powered solutions into modern applications.
+Technical expertise:
+Backend: Python, FastAPI, Go, Django, REST APIs.
+AI & LLM: Local LLM deployment, AI pipelines, RAG systems and LLM integration.
+Databases: SQL, PostgreSQL, Redis.
+Infrastructure: Docker, Nginx, Celery, asynchronous task processing.
+I'm passionate about building reliable, high-performance systems, combining modern backend technologies with the capabilities of artificial intelligence.  Now i'm 3-rd year student in CS major at KBTU university(B2 English).Hobbies:reading books,mangas,play basketball,serials/cinema.Contacts: Linkedin-https://www.linkedin.com/in/yerassyl-khudaibergen-4748b3360/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BO8XZ4LQUQF2rJWB7wYTaZQ%3D%3D,github:https://github.com/Yerassy11
 ```
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
+The original Bolt output is preserved in commit 99ea9f6. Cleanup follows that snapshot.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | ESLint and TypeScript checks passed after dependency cleanup. A complete manual review is pending. |
+| Placeholder text | Searched src/ and scripts/ for Lorem ipsum, John Doe and TODO. None matched. Input placeholder attributes and empty-state messages are functional interface text. |
+| Fabricated claims | Compared src/content.ts with the two prompts supplied by the owner. Name, education, skills, hobbies, contact URLs and project technology lists are supported. Almaty location and the exact roles of Celery and Redis in the store require confirmation. Project evidence and translations still require review. |
+| Exposed secrets | A dedicated scan of source and Git history is pending. |
+| Unnecessary packages | Removed @supabase/supabase-js from package.json and package-lock.json after confirming no references in src/ or scripts/. |
+
+After removal, npm run typecheck, npm run lint and npm run build all passed. The build reported localized static routes for kk, ru and en. Browser, accessibility, translation and public-hosting checks remain pending.
 
 ---
 
@@ -266,28 +277,29 @@ looked.
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
-
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home navigation | navigation | Басты бет | Главная | Home |
+| About navigation | navigation | Мен туралы | Обо мне | About |
+| Projects navigation | navigation | Жобалар | Проекты | Projects |
+| Contact navigation | navigation | Байланыс | Контакты | Contact |
+| Project action | button | Жобаларды көру | Смотреть проекты | View projects |
+| Filter reset | button | Сүзгілерді тазалау | Сбросить фильтры | Reset filters |
+| Empty search feedback | validation | Сұранысқа сай жоба табылмады. | Проекты по запросу не найдены. | No projects match your search. |
+| Contact title | metadata | Байланыс — Khudaibergen Yerassyl | Контакты — Khudaibergen Yerassyl | Contact — Khudaibergen Yerassyl |
+| Privacy heading | content | See translations.kk.privacyTitle in src/content.ts | Конфиденциальность | Privacy statement |
+| Project descriptions | content | Three localized records in src/content.ts | Three localized records in src/content.ts | Three localized records in src/content.ts |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Codex inspected the source and generated HTML. Corrected navigation accessibility labels, page headings and metadata. Owner language review remains pending. Technical category labels and decorative preview text still include English and require a final language review. |
+| How the switch keeps the visitor on the same page | Locale links retain the page path. The React switch also retains the project fragment and scrolls to its target after rendering. Static HTML includes equivalent page links for all three languages. Browser interaction checks remain pending. |
+| `lang` attribute per language | Generated documents use kk, ru and en. The React UI updates document language on navigation. |
+| UTF-8 and Kazakh letters checked on the deployed site | Local HTML checks passed for UTF-8 declarations and absence of Unicode replacement characters across 12 routes. Public-hosting and visual checks of Kazakh letters remain pending. |
+
+The prerenderer now reads translations and projects from src/content.ts. Static Contact pages include actual professional links and the privacy statement. All 12 generated routes passed file checks for metadata, language links and relevant project IDs/contact links. TypeScript, ESLint and the production build passed during this change. These file checks do not establish browser usability or translation accuracy.
 
 ---
 
@@ -295,68 +307,72 @@ first four each at least once. Use the columns of your three languages.
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
-
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-02 | T-12 | Static content PASS; browser navigation pending |
+| AC-02 | FR-03 | T-05, T-07 | Pending browser selection and owner verification |
+| AC-03 | FR-06 | T-03, T-04, T-08 | Static portion PASS; browser switch pending |
+| AC-04 | FR-08 | T-06 | URL inspection PASS; destination opening pending |
+| AC-05 | NFR-01 | Browser checks pending | Pending |
+| AC-06 | FR-10 | T-07 | HTML portion PASS; JavaScript-disabled browser check pending |
+
+Partial checks are explicitly marked. Final PASS/FAIL values require completion of each criterion.
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
+These 12 checks exercised local HTTP responses and generated HTML. They do not complete the nine-category browser and deployment test requirement. Full machine-readable results and execution timestamp are in evidence/local-checks.json.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Request all 12 locale/page URLs directly | All return HTTP 200 and a nonempty HTML document | All return HTTP 200 and a nonempty HTML document | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-02 | navigation | Inspect navigation links in every response | Each page links to all four pages in its locale | Each page links to all four pages in its locale | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-03 | language switching | Inspect language links in all 12 HTML responses | Each language link retains the page path | Each language link retains the page path | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-04 | language switching | Inspect generated titles and descriptions | Every page has a title, description and correct html lang | Every page has a title, description and correct html lang | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-05 | links | Inspect all Projects responses | All three stable project IDs and detail links exist | All three stable project IDs and detail links exist | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-06 | links | Inspect all Contact responses | Owner-approved LinkedIn and GitHub destinations are present | Owner-approved LinkedIn and GitHub destinations are present | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-07 | error handling | Read project HTML without executing scripts | All project titles, descriptions and technologies exist before JavaScript runs | All project titles, descriptions and technologies exist before JavaScript runs | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-08 | language switching | Decode response HTML as UTF-8 | UTF-8 declared and no replacement character in any response | UTF-8 declared and no replacement character in any response | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-09 | accessibility | Inspect static main landmark and h1 | One main and one h1 exist per static document | One main and one h1 exist per static document | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-10 | links | Resolve generated script and stylesheet paths against dist | All referenced local scripts and styles exist | All referenced local scripts and styles exist | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-11 | forms | Inspect static project HTML before JavaScript | No nonfunctional filter input or select is emitted into static HTML | No nonfunctional filter input or select is emitted into static HTML | PASS | Local Vite preview HTTP + Node assertions; no browser |
+| T-12 | navigation | Compare About content with AC-01 | About includes university, major and previous school | Rebuilt About HTML contains KBTU, Computer Science and School No. 114 in kk, ru and en. | PASS | Local generated HTML inspection after rebuild; no browser |
+
+Pending checks cover actual navigation and filtering, keyboard interaction, accessibility tools, browser compatibility, layouts at 320/375/768/1440 px, missing assets and public-hosting HTTPS/direct visits. Public URL is recorded in section 9.1.
+
+Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions and viewport widths were not supplied. This evidence does not establish results on a physical phone or all four required viewport widths.
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Node HTTP and HTML assertions | Twelve checks against local Vite preview | 12 PASS after rechecking T-12 against rebuilt About HTML. See evidence/local-checks.json. |
+| TypeScript, ESLint, Vite | Previously executed compilation, lint and static build checks during localization work | PASS as recorded in section 6. |
+| Lighthouse / axe / W3C | Performance, accessibility and markup validation | Pending execution. |
 
 ```text
-(paste here)
+npm run typecheck: exit code 0
+npm run lint: exit code 0
+npm run build: Generated 12 localized pages and the root page from shared content.
 ```
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
-
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| A classmate | Checked access in Google Chrome, Mozilla Firefox and Yandex Browser, translation correctness across kk/ru/en, visual presentation and site functionality. | No issues or suggestions were reported by the classmate, as confirmed by the owner. | No corrections were required as a result of this user test. |
+
+The owner reported that a classmate performed these checks. The owner confirmed that the classmate reported no issues. Exact browser versions were not recorded.
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Owner-reported manual check passed | The owner opened the published HTTPS site and reported successful checks in Chrome and Yandex Browser. |
+| Input validation | Pending browser verification | Filter implementation trims search input; full behavior remains to be tested. |
+| Secret handling | Pending dedicated source and history scan | No conclusion from the HTML checks. |
+| Authentication (none, or the threat model) | none | Public static portfolio design. |
+| Graceful failure | Partial | T-07 confirms project content exists before scripts run. |
+| Backup of source files | Initial snapshot exists | Original imported output recorded at 99ea9f6; current fixes need a new commit. |
 
 ---
 
@@ -364,35 +380,41 @@ With at least one other person. Their role, not their name.
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Report sections 2–7 and the assignment README were available in the conversation and repository. |
+| Repository map | site/src contains React and translations, site/scripts generates static pages, evidence records checks. |
+| Constraints | InfinityFree static hosting, kk/ru/en, truthful owner-approved content and preservation of the initial Bolt snapshot. |
+| Relevant files | App.tsx, content.ts, index.css, prerender.mjs, AGENTS.md and report.md. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The owner continued the established README workflow with this exact message:
 
-```text
-(paste here)
-```
+> приступай к следующему шагу
+
+Codex interpreted this in the existing conversation context as permission to perform the section 8 review. The same assistant inspected the files directly.
+
+Findings and verification:
+- Requirements: the three projects and school are present. Full owner review of translations, completed subjects and achievements remains pending.
+- Navigation: the custom click handler intercepted fragment links and depended on pathname state updates. Replaced it with standard anchor navigation so the browser handles fragments, history, direct visits and language URLs.
+- Accessibility: the project result count lacked a live region. Added role=status, aria-live=polite and aria-atomic=true. Screen-reader verification remains pending.
+- Privacy: Almaty was generated without confirmation in the supplied prompts. Removed that field and its visible output.
+- Maintainability: static generation now shares content.ts, but separate React and static markup still require parity checks.
+- Security: rendering uses React text interpolation and the static generator escapes content. A dedicated secret-history scan and public HTTPS review remain pending.
+- npm run typecheck, npm run lint and npm run build passed after these changes.
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+The following are the assistant's implementation and review decisions. The owner must review them and add their own evaluation to the AI evidence.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Use ordinary anchors for internal and language navigation. | accepted | Browser navigation handles fragments and history directly. | RouteLink in App.tsx no longer prevents default navigation. Build and typecheck passed. |
+| 2 | Announce changing filter counts through a polite live region. | accepted | Assistive technology needs a discoverable result update. | Result span in App.tsx has role=status and aria-live=polite. Browser verification pending. |
+| 3 | Remove the unconfirmed Almaty location. | accepted | The owner's supplied profile prompt does not confirm it. | Location removed from content.ts and Home. |
+| 4 | Treat a passing static About check as a complete AC-01 pass. | corrected | Static content confirms only part of the navigation criterion. | Section 7.1 records static content PASS with browser navigation pending. |
+| 5 | Remove all FastAPI references because the portfolio uses static hosting. | rejected | The owner's prompts explicitly name FastAPI as a skill and project technology. | Those descriptions are retained; the website itself has no FastAPI service. |
 
 ---
 
@@ -402,14 +424,18 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
+| Public URL (https://…) | https://yerassyl-portfolio.freehosting.dev/ |
 | Final commit | |
 | Release tag | |
 | Launch date | |
-| Hosting limitations | |
+| Hosting limitations | No hosting issue reported during the owner's manual checks in Chrome and Yandex Browser. |
 | Known limitations | |
 
 ### 9.2 Checks on the deployed site
+
+Screenshot evidence: launch-desktop.png reuses the English About screenshot also saved as lang-en.png. lang-kk.png and lang-ru.png show the corresponding About pages with the public URL visible. launch-mobile.png shows the mobile Projects layout; the browser address bar is outside that capture. These images document appearance, while interactive results are owner-reported.
+
+The owner reported that the following deployed-site checks worked as expected: the root page, /kk/, /ru/about/, /en/projects/ and /ru/contact/; refreshing internal pages; language switching; project filtering; GitHub and LinkedIn links; and the mobile menu. This is owner-reported manual evidence. The public URL is recorded in section 9.1. The owner confirmed using Google Chrome and Yandex Browser. Mobile layout and menu were checked using developer-tools device emulation. Browser versions and exact viewport widths remain pending. Saved screenshots are available in evidence/. Checks of every route, every asset and all target viewport widths remain pending.
 
 **Result:** `PASS` or `FAIL`, on the public URL.
 
