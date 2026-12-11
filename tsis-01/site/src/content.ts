@@ -13,7 +13,6 @@ export const locales: Locale[] = ['kk', 'ru', 'en'];
 export const profile = {
   name: 'Khudaibergen Yerassyl',
   role: 'Backend Developer | AI & LLM Engineering',
-  location: 'Almaty, Kazakhstan',
   university: 'KBTU University',
 };
 
@@ -48,7 +47,7 @@ export const translations = {
     aboutLead: 'Мен күрделі техникалық идеяларды түсінікті, пайдалы және тұрақты цифрлық өнімдерге айналдыруға қызығамын.',
     about: {
       education: 'Білім',
-      educationText: 'KBTU University, Computer Science мамандығының 3-курс студенті. Ағылшын тілі деңгейі: B2.',
+      educationText: 'KBTU University, Computer Science мамандығының 3-курс студенті. Ағылшын тілі деңгейі: B2. Бұған дейін №114 мектепте оқыдым.',
       skills: 'Техникалық бағыттар',
       interests: 'Қызығушылықтар',
       goals: 'Болашақ мақсаттар',
@@ -102,7 +101,7 @@ export const translations = {
     aboutLead: 'Мне интересно превращать сложные технические идеи в понятные, полезные и устойчивые цифровые продукты.',
     about: {
       education: 'Образование',
-      educationText: 'KBTU University, 3-й курс Computer Science. Английский язык: B2.',
+      educationText: 'KBTU University, 3-й курс Computer Science. Английский язык: B2. Ранее учился в школе №114.',
       skills: 'Технические направления',
       interests: 'Интересы',
       goals: 'Будущие цели',
@@ -156,7 +155,7 @@ export const translations = {
     aboutLead: 'I enjoy turning complex technical ideas into digital products that are useful, understandable and dependable.',
     about: {
       education: 'Education',
-      educationText: 'KBTU University, third-year Computer Science student. English level: B2.',
+      educationText: 'KBTU University, third-year Computer Science student. English level: B2. Previously attended School No. 114.',
       skills: 'Technical focus',
       interests: 'Interests',
       goals: 'Future goals',
@@ -235,4 +234,77 @@ export function getLocaleFromPath(pathname: string): Locale {
 
 export function getLocalizedPath(locale: Locale, page: Page): string {
   return page === 'home' ? `/${locale}/` : `/${locale}/${page}/`;
+}
+
+export const interfaceText = {
+  "kk": {
+    "languageSelector": "Тілді таңдау",
+    "navigation": "Негізгі навигация",
+    "contactHeading": "Бірге сенімді өнім жасайық.",
+    "role": "Серверлік әзірлеуші | ЖИ және тілдік модельдер",
+    "online": "Белсенді",
+    "direction": "Бағыт"
+  },
+  "ru": {
+    "languageSelector": "Выбор языка",
+    "navigation": "Основная навигация",
+    "contactHeading": "Создадим надёжный продукт вместе.",
+    "role": "Бэкенд-разработчик | ИИ и языковые модели",
+    "online": "Активен",
+    "direction": "Направление"
+  },
+  "en": {
+    "languageSelector": "Language selector",
+    "navigation": "Primary navigation",
+    "contactHeading": "Let's build something dependable.",
+    "role": "Backend Developer | AI & LLM Engineering",
+    "online": "Online",
+    "direction": "Direction"
+  }
+};
+
+export function getPageTitle(locale: Locale, page: Page): string {
+ return translations[locale].nav[page] + " \u2014 " + profile.name;
+}
+
+const skillTranslations: Record<Locale, Record<string, string>> = {
+  "kk": {
+    "Backend": "\u0421\u0435\u0440\u0432\u0435\u0440\u043b\u0456\u043a \u04d9\u0437\u0456\u0440\u043b\u0435\u0443",
+    "AI & LLM": "\u0416\u0418 \u0436\u04d9\u043d\u0435 \u0442\u0456\u043b\u0434\u0456\u043a \u043c\u043e\u0434\u0435\u043b\u044c\u0434\u0435\u0440",
+    "Data": "\u0414\u0435\u0440\u0435\u043a\u0442\u0435\u0440",
+    "Infrastructure": "\u0418\u043d\u0444\u0440\u0430\u049b\u04b1\u0440\u044b\u043b\u044b\u043c",
+    "Local LLM deployment": "\u0416\u0435\u0440\u0433\u0456\u043b\u0456\u043a\u0442\u0456 \u0442\u0456\u043b\u0434\u0456\u043a \u043c\u043e\u0434\u0435\u043b\u044c\u0434\u0435\u0440\u0434\u0456 \u0456\u0441\u043a\u0435 \u049b\u043e\u0441\u0443",
+    "AI pipelines": "\u0416\u0418 \u04e9\u04a3\u0434\u0435\u0443 \u0442\u0456\u0437\u0431\u0435\u043a\u0442\u0435\u0440\u0456",
+    "RAG systems": "RAG \u0436\u04af\u0439\u0435\u043b\u0435\u0440\u0456",
+    "LLM integration": "\u0422\u0456\u043b\u0434\u0456\u043a \u043c\u043e\u0434\u0435\u043b\u044c\u0434\u0435\u0440\u0434\u0456 \u0431\u0456\u0440\u0456\u043a\u0442\u0456\u0440\u0443",
+    "Async processing": "\u0410\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0434\u044b \u04e9\u04a3\u0434\u0435\u0443",
+    "ML models": "\u041c\u0430\u0448\u0438\u043d\u0430\u043b\u044b\u049b \u043e\u049b\u044b\u0442\u0443 \u043c\u043e\u0434\u0435\u043b\u044c\u0434\u0435\u0440\u0456"
+  },
+  "ru": {
+    "Backend": "\u0421\u0435\u0440\u0432\u0435\u0440\u043d\u0430\u044f \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0430",
+    "AI & LLM": "\u0418\u0418 \u0438 \u044f\u0437\u044b\u043a\u043e\u0432\u044b\u0435 \u043c\u043e\u0434\u0435\u043b\u0438",
+    "Data": "\u0414\u0430\u043d\u043d\u044b\u0435",
+    "Infrastructure": "\u0418\u043d\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043a\u0442\u0443\u0440\u0430",
+    "Local LLM deployment": "\u0420\u0430\u0437\u0432\u0451\u0440\u0442\u044b\u0432\u0430\u043d\u0438\u0435 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0445 \u044f\u0437\u044b\u043a\u043e\u0432\u044b\u0445 \u043c\u043e\u0434\u0435\u043b\u0435\u0439",
+    "AI pipelines": "\u041a\u043e\u043d\u0432\u0435\u0439\u0435\u0440\u044b \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0438 \u0418\u0418",
+    "RAG systems": "RAG-\u0441\u0438\u0441\u0442\u0435\u043c\u044b",
+    "LLM integration": "\u0418\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044f \u044f\u0437\u044b\u043a\u043e\u0432\u044b\u0445 \u043c\u043e\u0434\u0435\u043b\u0435\u0439",
+    "Async processing": "\u0410\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u0430\u044f \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430",
+    "ML models": "\u041c\u043e\u0434\u0435\u043b\u0438 \u043c\u0430\u0448\u0438\u043d\u043d\u043e\u0433\u043e \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f"
+  },
+  "en": {
+    "Backend": "Backend",
+    "AI & LLM": "AI & LLM",
+    "Data": "Data",
+    "Infrastructure": "Infrastructure",
+    "Local LLM deployment": "Local LLM deployment",
+    "AI pipelines": "AI pipelines",
+    "RAG systems": "RAG systems",
+    "LLM integration": "LLM integration",
+    "Async processing": "Asynchronous processing",
+    "ML models": "Machine learning models"
+  }
+};
+export function translateSkill(locale: Locale, text: string): string {
+ return skillTranslations[locale][text] ?? text;
 }

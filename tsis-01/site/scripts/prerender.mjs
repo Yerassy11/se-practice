@@ -1,98 +1,46 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import ts from 'typescript';
+
+const source = await readFile(new URL('../src/content.ts', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const { locales, translations, interfaceText, profile, projects, getLocalizedPath, getPageTitle, translateSkill } =
+  await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'));
 const dist = new URL('../dist/', import.meta.url);
 const template = await readFile(new URL('index.html', dist), 'utf8');
+const pages = ['home', 'about', 'projects', 'contact'];
+const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const link = (href, label) => '<a href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>';
 
-const locales = {
-  kk: {
-    lang: 'kk',
-    title: 'Khudaibergen Yerassyl — Backend Developer',
-    description: 'Khudaibergen Yerassyl — Python, FastAPI және AI & LLM инженериясына бағытталған backend developer.',
-    nav: ['Басты бет', 'Мен туралы', 'Жобалар', 'Байланыс'],
-    intro: 'Сенімді жүйелерді ойлап, құрастырамын.',
-    introText: 'Python және FastAPI негізінде масштабталатын backend архитектураларын жасап, заманауи өнімдерге AI мүмкіндіктерін қосамын.',
-    projects: 'Жобалар',
-    projectNote: 'Backend, AI және өнімдік платформаларға арналған таңдалған жұмыстар.',
-    details: 'Толығырақ',
-    projectItems: [
-      { id: 'online-store-ai', title: 'Онлайн дүкен', description: 'FastAPI негізіндегі онлайн дүкен платформасы: фондық өңдеуге Celery және Redis, деректерге PostgreSQL, AI мүмкіндіктеріне RAG қолданылады.', technologies: ['FastAPI', 'React', 'Celery', 'Redis', 'PostgreSQL', 'RAG'] },
-      { id: 'shumaq', title: 'Shumaq музыка платформасы', description: 'Angular және Django REST Framework негізінде музыка тыңдауға арналған платформа.', technologies: ['Angular', 'Django REST Framework'] },
-      { id: 'ml-movie-platform', title: 'ML фильмдер платформасы', description: 'Кіріктірілген ML модельдері бар фильмдер платформасы. Негізгі архитектурасы FastAPI және React негізінде құрылған.', technologies: ['FastAPI', 'React', 'ML models'] },
-    ],
-  },
-  ru: {
-    lang: 'ru',
-    title: 'Khudaibergen Yerassyl — Backend Developer',
-    description: 'Khudaibergen Yerassyl — backend developer, работающий с Python, FastAPI и AI & LLM инженерией.',
-    nav: ['Главная', 'Обо мне', 'Проекты', 'Контакты'],
-    intro: 'Проектирую и строю надёжные системы.',
-    introText: 'Разрабатываю масштабируемые backend-архитектуры на Python и FastAPI и интегрирую AI-возможности в современные продукты.',
-    projects: 'Проекты',
-    projectNote: 'Избранные работы в области backend, AI и продуктовых платформ.',
-    details: 'Подробнее',
-    projectItems: [
-      { id: 'online-store-ai', title: 'Онлайн-магазин', description: 'Платформа онлайн-магазина на FastAPI: Celery и Redis для фоновых задач, PostgreSQL для данных и RAG для AI-возможностей.', technologies: ['FastAPI', 'React', 'Celery', 'Redis', 'PostgreSQL', 'RAG'] },
-      { id: 'shumaq', title: 'Музыкальная платформа Shumaq', description: 'Платформа для прослушивания музыки на базе Angular и Django REST Framework.', technologies: ['Angular', 'Django REST Framework'] },
-      { id: 'ml-movie-platform', title: 'Платформа для просмотра фильмов', description: 'Платформа для просмотра фильмов со встроенными ML-моделями. В основе архитектуры — FastAPI и React.', technologies: ['FastAPI', 'React', 'ML models'] },
-    ],
-  },
-  en: {
-    lang: 'en',
-    title: 'Khudaibergen Yerassyl — Backend Developer',
-    description: 'Khudaibergen Yerassyl is a backend developer focused on Python, FastAPI and AI & LLM engineering.',
-    nav: ['Home', 'About', 'Projects', 'Contact'],
-    intro: 'I design and build reliable systems.',
-    introText: 'I build scalable backend architectures with Python and FastAPI, then connect modern products to practical AI capabilities.',
-    projects: 'Projects',
-    projectNote: 'Selected work across backend, AI, and product platforms.',
-    details: 'Project details',
-    projectItems: [
-      { id: 'online-store-ai', title: 'Online store', description: 'An online store platform built with FastAPI, using Celery and Redis for background processing, PostgreSQL for data, and RAG for AI capabilities.', technologies: ['FastAPI', 'React', 'Celery', 'Redis', 'PostgreSQL', 'RAG'] },
-      { id: 'shumaq', title: 'Shumaq music platform', description: 'A music listening platform built with Angular and Django REST Framework.', technologies: ['Angular', 'Django REST Framework'] },
-      { id: 'ml-movie-platform', title: 'ML movie platform', description: 'A movie platform with integrated ML models, built around FastAPI and React as its core architecture.', technologies: ['FastAPI', 'React', 'ML models'] },
-    ],
-  },
-};
-
-const pages = {
-  home: '',
-  about: 'about/',
-  projects: 'projects/',
-  contact: 'contact/',
-};
-
-function escapeHtml(value) {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+function render(locale, page) {
+  const copy = translations[locale];
+  const ui = interfaceText[locale];
+  const navigation = pages.map((item) => { const anchor = link(getLocalizedPath(locale, item), copy.nav[item]); return item === page ? anchor.replace('<a ', '<a aria-current="page" ') : anchor; }).join(' ');
+  const languages = locales.map((item) => link(getLocalizedPath(item, page), translations[item].languageName)).join(' ');
+  const cards = projects.map((project) => '<article class="project-card" id="' + project.id + '"><h2>' + escapeHtml(project.title[locale]) + '</h2><p>' + escapeHtml(project.description[locale]) + '</p><p>' + escapeHtml(project.technologies.map((technology) => translateSkill(locale, technology)).join(' · ')) + '</p>' + link(getLocalizedPath(locale, 'projects') + '#' + project.id, copy.projectDetails) + '</article>').join('');
+  const contact = link('https://www.linkedin.com/in/yerassyl-khudaibergen-4748b3360/', 'LinkedIn') + ' ' + link('https://github.com/Yerassy11', 'GitHub');
+  const privacy = '<section><h2>' + escapeHtml(copy.privacyTitle) + '</h2><p>' + escapeHtml(copy.privacyText) + '</p></section>';
+  const bodies = {
+    home: '<h1>' + escapeHtml(copy.heroTitle) + '</h1><p>' + escapeHtml(copy.heroText) + '</p>' + link(getLocalizedPath(locale, 'projects'), copy.viewProjects) + '<h2>' + escapeHtml(copy.featured) + '</h2>' + cards,
+    about: '<h1>' + escapeHtml(copy.nav.about) + '</h1><p>' + escapeHtml(copy.aboutLead) + '</p><h2>' + escapeHtml(copy.about.education) + '</h2><p>' + escapeHtml(copy.about.educationText) + '</p><h2>' + escapeHtml(copy.about.skills) + '</h2><p>' + escapeHtml(copy.focusItems.map((item) => item.value).join(' · ')) + '</p><h2>' + escapeHtml(copy.about.interests) + '</h2><ul>' + copy.about.interestsList.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul><h2>' + escapeHtml(copy.about.goals) + '</h2><p>' + escapeHtml(copy.about.goalsText) + '</p>',
+    projects: '<h1>' + escapeHtml(copy.nav.projects) + '</h1><p>' + escapeHtml(copy.featuredText) + '</p>' + cards,
+    contact: '<h1>' + escapeHtml(copy.nav.contact) + '</h1><p>' + escapeHtml(copy.contactLead) + '</p>' + contact + privacy,
+  };
+  return '<div class="prerendered-content"><header><strong>' + escapeHtml(profile.name) + '</strong><nav aria-label="' + escapeHtml(ui.navigation) + '">' + navigation + '</nav><nav aria-label="' + escapeHtml(ui.languageSelector) + '">' + languages + '</nav></header><main>' + bodies[page] + '</main><footer>' + contact + '<p>' + escapeHtml(copy.pendingReview) + '</p></footer></div>';
 }
 
-function staticMarkup(copy, page) {
-  const pageTitle = page === 'home' ? copy.intro : `${copy.projects} — ${copy.title.split(' — ')[0]}`;
-  const navigation = copy.nav.map((label, index) => {
-    const slug = ['', 'about/', 'projects/', 'contact/'][index];
-    return `<a href="/${copy.lang}/${slug}">${escapeHtml(label)}</a>`;
-  }).join('');
-  const projectMarkup = copy.projectItems.map((project) => `<article id="${project.id}"><h2>${escapeHtml(project.title)}</h2><p>${escapeHtml(project.description)}</p><p>${project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join(' · ')}</p><a href="#${project.id}">${escapeHtml(copy.details)}</a></article>`).join('');
-  const pageBody = page === 'projects'
-    ? `<section><p>02 / work</p><h1>${escapeHtml(pageTitle)}</h1><p>${escapeHtml(copy.projectNote)}</p><div>${projectMarkup}</div></section>`
-    : page === 'about'
-      ? `<section><p>01 / about</p><h1>${escapeHtml(copy.nav[1])}</h1><p>${escapeHtml(copy.introText)}</p><h2>KBTU University</h2><p>Computer Science · Third-year student · English B2</p></section>`
-      : page === 'contact'
-        ? `<section><p>04 / contact</p><h1>${escapeHtml(copy.nav[3])}</h1><p>LinkedIn · GitHub</p><p>${escapeHtml(copy.introText)}</p></section>`
-        : `<section><p>Backend developer · AI &amp; LLM engineering</p><h1>${escapeHtml(copy.intro)}</h1><p>${escapeHtml(copy.introText)}</p><a href="/${copy.lang}/projects/">${escapeHtml(copy.projects)}</a><h2>${escapeHtml(copy.projects)}</h2><div>${projectMarkup}</div></section>`;
-  return `<div class="prerendered-content"><header><strong>Khudaibergen Yerassyl</strong><nav>${navigation}</nav></header><main>${pageBody}</main></div>`;
-}
-
-for (const [locale, copy] of Object.entries(locales)) {
-  for (const [page, suffix] of Object.entries(pages)) {
-    const directory = new URL(`./${locale}/${suffix}`, dist);
+for (const locale of locales) {
+  for (const page of pages) {
+    const directory = new URL('.' + getLocalizedPath(locale, page), dist);
     await mkdir(directory, { recursive: true });
-    const markup = staticMarkup(copy, page);
     const html = template
-      .replace('<html lang="en">', `<html lang="${copy.lang}">`)
-      .replace('<meta name="description" content="Khudaibergen Yerassyl is a backend developer focused on Python, FastAPI and AI & LLM engineering." />', `<meta name="description" content="${escapeHtml(copy.description)}" />`)
-      .replace('<title>Khudaibergen Yerassyl — Backend Developer</title>', `<title>${escapeHtml(copy.title)}</title>`)
-      .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
+      .replace(/<html lang="[^"]*">/, '<html lang="' + locale + '">')
+      .replace(/<meta name="description" content="[^"]*"\s*\/?\s*>/, '<meta name="description" content="' + escapeHtml(translations[locale].heroText) + '" />')
+      .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(getPageTitle(locale, page)) + '</title>')
+      .replace('<div id="root"></div>', '<div id="root">' + render(locale, page) + '</div>');
     await writeFile(new URL('index.html', directory), html);
+    if (locale === 'en' && page === 'home') await writeFile(new URL('index.html', dist), html);
   }
 }
-
-console.log('Generated localized static routes for kk, ru and en.');
+console.log('Generated 12 localized pages and the root page from shared content.');

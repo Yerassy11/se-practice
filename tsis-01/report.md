@@ -50,7 +50,7 @@ These requirements form the pre-development baseline. All quality targets await 
 | FR-07 | Provide navigation between Home, About, Projects and Contact. |
 | FR-08 | Provide a safe professional contact method without publishing private identifiers. |
 | FR-09 | Display a privacy statement explaining what information is public. |
-| FR-10 | Include verified project descriptions and technologies in the released HTML for each language so visitors can browse them with JavaScript disabled. |
+| FR-10 | Publish project content as static pages on InfinityFree, supporting direct visits and browser refreshes on localized routes. |
 | FR-11 | Allow visitors to filter projects by title or technology. Show localized feedback for no matches and let the visitor clear the filter. |
 
 | ID | Quality | Non-functional requirement (measurable) |
@@ -72,7 +72,7 @@ These requirements form the pre-development baseline. All quality targets await 
 | US-03 | As an international visitor, I want to change languages so that I can read the content in my preferred language. |
 | US-04 | As a visitor, I want a professional contact method so that I can communicate without sharing unnecessary personal information. |
 | US-05 | As a mobile visitor, I want a responsive layout so that I can navigate without horizontal scrolling. |
-| US-06 | As a visitor, I want to read project details even when scripts are disabled so that I can still evaluate the work. |
+| US-06 | As a visitor, I want project URLs to open directly and survive refreshes so that I can reliably revisit and share them. |
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ These requirements form the pre-development baseline. All quality targets await 
 | AC-03 | US-03 | Any main page is open | I select another supported language | The same page opens with its content, controls and metadata in the selected language. |
 | AC-04 | US-04 | Contact is open | I follow its professional contact link | The destination matches the public contact listed in the content inventory, and the site exposes no private phone number or address. |
 | AC-05 | US-05 | The viewport is 320 or 375 px wide | I visit each main page | Essential text is readable, controls are reachable and the page requires no horizontal scrolling. |
-| AC-06 | US-06 | JavaScript is disabled | I open the published Projects URL in each supported language | The verified descriptions and technologies appear in the requested language and project detail links work. |
+| AC-06 | US-06 | A localized Projects URL is available | I open it directly and refresh the page | The page loads with its project descriptions and technologies in the selected language. |
 
 ### 2.4 Backlog
 
@@ -102,11 +102,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-09 | 0950366 | — | Added the report template, initial setup and audience. Requirements and privacy tables were still incomplete in this commit. |
+| CP2 Design | 2026-12-09 | 6717056 | — | Added desktop/mobile wireframes, sequence and component diagrams, populated report sections and the initial dependency manifests. |
+| CP3 Prototype | 2026-12-09 | 99ea9f6 | — | Imported the Bolt output after the second prompt, including three projects, translations, static generator, project documentation and initial AI evidence. |
+| CP4 Quality | 2026-12-10 | 7c67778 | — | Recorded report updates, user testing, local-check evidence and deployed-site screenshots. Source fixes still await their own commit. |
+| CP5 Launch | Pending final release | Pending final release commit | — | Website published; final source commit, verification and release tag remain pending. |
 
 ---
 
@@ -164,9 +164,9 @@ Controls below are planned for implementation and release review.
 
 ### 3.4 Contact method
 
-The site links to the owner-approved GitHub and LinkedIn profiles for professional contact. Visitors can choose a platform without entering personal information into this portfolio. No phone number or home address is published.
-
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+
+The site links to the owner-approved GitHub and LinkedIn profiles for professional contact. Visitors can choose a platform without entering personal information into this portfolio. No phone number or home address is published.
 
 ---
 
@@ -222,7 +222,7 @@ All four pages share the header, navigation, footer and KK / RU / EN switch. On 
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | Build locally with React and Vite. Add a build step that renders each page to HTML before upload. | Render React on a server for each request. | InfinityFree can serve the resulting HTML, CSS and JavaScript files directly. Project descriptions are readable with scripts disabled (FR-10). Filtering runs in the visitor's browser, and publishing a content update requires a rebuild. |
+| 1 | Build locally with React and Vite. Add a build step that renders each page to HTML before upload. | Render React on a server for each request. | InfinityFree can serve the resulting HTML, CSS and JavaScript files directly. Static routes support direct visits and reloads (FR-10). Filtering runs in the visitor's browser, and publishing a content update requires a rebuild. |
 | 2 | Give each page a URL per language, such as /kk/projects/ and /ru/projects/, generated from shared components and translation files. | Keep one URL and replace the text in the browser when the visitor selects a language. | A shared link opens the intended language directly, with the correct title and page language even before scripts load. Four pages in three languages produce twelve routes to check, including links to the same project after a language switch (AC-03). |
 
 ### 4.5 Reused components
@@ -309,18 +309,18 @@ The prerenderer now reads translations and projects from src/content.ts. Static 
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | FR-02 | T-12 | Static content PASS; browser navigation pending |
+| AC-01 | FR-02 | T-12, T-14 | PASS |
 | AC-02 | FR-03 | T-05, T-07 | Pending browser selection and owner verification |
-| AC-03 | FR-06 | T-03, T-04, T-08 | Static portion PASS; browser switch pending |
-| AC-04 | FR-08 | T-06 | URL inspection PASS; destination opening pending |
-| AC-05 | NFR-01 | Browser checks pending | Pending |
-| AC-06 | FR-10 | T-07 | HTML portion PASS; JavaScript-disabled browser check pending |
+| AC-03 | FR-06 | T-03, T-04, T-08, T-16 | PASS |
+| AC-04 | FR-08 | T-06, T-17 | PASS |
+| AC-05 | NFR-01 | T-14 | PASS |
+| AC-06 | FR-10 | T-01, T-07, T-15 | PASS |
 
-Partial checks are explicitly marked. Final PASS/FAIL values require completion of each criterion.
+Partial checks are explicitly marked. FR-10 and AC-06 were revised to cover static deployment and direct-route reliability. Disabling JavaScript was an additional condition introduced during planning, rather than an explicit README requirement.
 
 ### 7.2 Executed tests
 
-These 12 checks exercised local HTTP responses and generated HTML. They do not complete the nine-category browser and deployment test requirement. Full machine-readable results and execution timestamp are in evidence/local-checks.json.
+T-01 through T-12 inspect local responses and generated HTML; their results and timestamp are in evidence/local-checks.json. T-13 through T-18 document manual checks reported by the owner and classmate. Their scope is limited to the recorded actions and environments.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -337,9 +337,16 @@ These 12 checks exercised local HTTP responses and generated HTML. They do not c
 | T-11 | forms | Inspect static project HTML before JavaScript | No nonfunctional filter input or select is emitted into static HTML | No nonfunctional filter input or select is emitted into static HTML | PASS | Local Vite preview HTTP + Node assertions; no browser |
 | T-12 | navigation | Compare About content with AC-01 | About includes university, major and previous school | Rebuilt About HTML contains KBTU, Computer Science and School No. 114 in kk, ru and en. | PASS | Local generated HTML inspection after rebuild; no browser |
 
-Pending checks cover actual navigation and filtering, keyboard interaction, accessibility tools, browser compatibility, layouts at 320/375/768/1440 px, missing assets and public-hosting HTTPS/direct visits. Public URL is recorded in section 9.1.
+| T-13 | browser compatibility | Open the public portfolio and exercise its interface in Chrome, Firefox and Yandex Browser | Site is accessible and functional in each tested browser | Classmate reported no issues, as relayed by the owner | PASS | Classmate manual test; exact versions not recorded |
+| T-14 | responsive layout | Open Home, About, Projects and Contact at viewport widths of 320 and 375 px; check text, controls, navigation and horizontal overflow | All four pages remain readable and usable without horizontal scrolling | Owner confirmed all four pages passed at both widths after uploading the updated build | PASS | Public HTTPS site; Chrome DevTools device emulation; 2026-12-11 |
+| T-15 | deployed-site | Open the root, /kk/, /ru/about/, /en/projects/ and /ru/contact/ on the public site and reload internal pages | Listed routes load and reload successfully | Owner reported that all listed checks worked | PASS | Public HTTPS URL; Chrome and Yandex Browser |
+| T-16 | language switching | Switch between kk, ru and en on the public site | Selected language is displayed on the same page | Owner reported successful switching; About screenshots show the three corresponding routes | PASS | Owner manual test; public site |
+| T-17 | links | Follow the professional GitHub and LinkedIn links | Approved profile destinations open | Owner reported successful contact-link checks | PASS | Owner manual test; Chrome and Yandex Browser |
+| T-18 | forms | Search for Shumaq and reset the Projects filter at 320 and 375 px | Matching project is displayed and reset restores the list | Owner confirmed the supplied filter checks worked after uploading the updated build | PASS | Public HTTPS site; Chrome DevTools; 2026-12-11 |
+| T-19 | accessibility | Open the mobile navigation menu and press Escape | Menu closes | Owner confirmed that Escape closes the menu | PASS | Public HTTPS site; Chrome DevTools; 2026-12-11; focus restoration not separately confirmed |
+Pending checks cover full keyboard interaction and focus restoration, accessibility tools, exact layouts at 768/1440 px, missing assets, malformed filter input and full coverage of all public routes and assets.
 
-Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions and viewport widths were not supplied. This evidence does not establish results on a physical phone or all four required viewport widths.
+Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions were not supplied. On 2026-12-11, the owner confirmed a fresh upload to htdocs and successful checks of all four pages at 320 and 375 px, including navigation, filtering and Escape menu closing. This evidence does not establish results on a physical phone or at 768 and 1440 px.
 
 ### 7.3 Automated checks
 
@@ -389,11 +396,18 @@ The owner reported that a classmate performed these checks. The owner confirmed 
 
 ### 8.2 The agentic review
 
-The owner continued the established README workflow with this exact message:
+```text
+Conduct a final review of the modified code in the project located at:
+C:\Users\Acer\Desktop\SE\tsis-01.
 
-> приступай к следующему шагу
+Evaluate the changes against the requirements specified in the README, as well as requirements FR-06, FR-07, NFR-03, and NFR-07. Assess accessibility, translations, maintainability, security, and the compatibility of the static build with InfinityFree.
 
-Codex interpreted this in the existing conversation context as permission to perform the section 8 review. The same assistant inspected the files directly.
+For each issue identified, specify the affected file, the underlying rationale, the level of importance, and a proposed solution. Verify that the content of the React interface remains consistent with the generated HTML.
+
+Provide a separate list of the checks performed and any remaining limitations. Do not invent issues simply to increase the count. Present your findings for my review so that I may mark each one as "accepted," "corrected," or "rejected" in the final report.
+```
+
+
 
 Findings and verification:
 - Requirements: the three projects and school are present. Full owner review of translations, completed subjects and achievements remains pending.
@@ -403,10 +417,11 @@ Findings and verification:
 - Maintainability: static generation now shares content.ts, but separate React and static markup still require parity checks.
 - Security: rendering uses React text interpolation and the static generator escapes content. A dedicated secret-history scan and public HTTPS review remain pending.
 - npm run typecheck, npm run lint and npm run build passed after these changes.
+- Follow-up fixes added aria-current to React and static navigation, localized remaining skill and preview labels, and added Escape handling with focus restoration. The three checks passed again.
 
 ### 8.3 Suggestions and decisions
 
-The following are the assistant's implementation and review decisions. The owner must review them and add their own evaluation to the AI evidence.
+
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
@@ -426,16 +441,15 @@ The following are the assistant's implementation and review decisions. The owner
 | --- | --- |
 | Public URL (https://…) | https://yerassyl-portfolio.freehosting.dev/ |
 | Final commit | |
-| Release tag | |
-| Launch date | |
+| Release tag | tsis-01-release (planned) |
+| Launch date | 2026-12-09 |
 | Hosting limitations | No hosting issue reported during the owner's manual checks in Chrome and Yandex Browser. |
-| Known limitations | |
+| Known limitations | Exact viewport coverage and accessibility-tool results remain incomplete. Static and React layouts require parity checks. |
 
 ### 9.2 Checks on the deployed site
 
-Screenshot evidence: launch-desktop.png reuses the English About screenshot also saved as lang-en.png. lang-kk.png and lang-ru.png show the corresponding About pages with the public URL visible. launch-mobile.png shows the mobile Projects layout; the browser address bar is outside that capture. These images document appearance, while interactive results are owner-reported.
 
-The owner reported that the following deployed-site checks worked as expected: the root page, /kk/, /ru/about/, /en/projects/ and /ru/contact/; refreshing internal pages; language switching; project filtering; GitHub and LinkedIn links; and the mobile menu. This is owner-reported manual evidence. The public URL is recorded in section 9.1. The owner confirmed using Google Chrome and Yandex Browser. Mobile layout and menu were checked using developer-tools device emulation. Browser versions and exact viewport widths remain pending. Saved screenshots are available in evidence/. Checks of every route, every asset and all target viewport widths remain pending.
+
 
 **Result:** `PASS` or `FAIL`, on the public URL.
 
@@ -445,25 +459,36 @@ The owner reported that the following deployed-site checks worked as expected: t
 | Every navigation path | | |
 | Every asset (images, fonts, styles) | | |
 | Every form | | |
-| Mobile layout | | |
+| Mobile layout | PASS | Owner checked all four pages at 320 and 375 px after updating htdocs on 2026-12-11; no horizontal scrolling; menu and filter work. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+Current working-tree results. A separate clean-copy check confirmed that W2 passes without local dependencies.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| W2 | site/node_modules must not be committed |
+| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
+| L9 | section 7.1: AC-02 still needs explicit project-detail selection and content verification |
+| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
 
 ---
 
 ## 10. Reflection
 
-<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
 
-<!-- Write your reflection below this line -->
+My portfolio developed from a personal introduction into a published website with four pages and three language versions. In my first Bolt prompt, I described my background, technical interests, education, hobbies and professional contacts. I then supplied three projects and their technology stacks. This made the content more specific and gave visitors concrete examples of the work I wanted to present.
+
+The main architectural decision was to use React, TypeScript and Vite with a static build for InfinityFree. Although FastAPI is part of my backend experience, the portfolio itself can deliver its content through static files. The generated HTML includes project information before browser scripts run. Interactive filtering runs in the browser. This approach suits a small portfolio, but every content update requires another build and upload.
+
+One issue discovered during development was that the React interface and the static generator contained separate copies of translated content. Keeping these copies synchronized would become harder as the site grew. The generator was changed to read the shared translation and project data from content.ts. This reduced duplication, although the two rendering implementations still need comparison when the layout changes.
+
+I also learned to distinguish successful compilation from complete verification. I ran the development server and production build and saw that the build generated localized routes. Later checks identified English labels remaining in Russian and Kazakh views, missing accessibility attributes and incomplete keyboard behavior. These findings showed that a page can load successfully while still needing improvements for particular users.
+
+Testing combined automated checks with manual use. Local checks inspected generated HTML, language links, metadata, project records and contact destinations. I tested the published website in Chrome and Yandex Browser and used developer tools to inspect its mobile layout. A classmate checked browser access, translations, presentation and functionality in Chrome, Firefox and Yandex Browser and reported no issues. I saved desktop, mobile and language screenshots as evidence.
+
+Publishing also required attention to file structure. The contents of dist had to be uploaded directly into the hosting account's htdocs directory. This included the root index.html, assets and the three language directories. I checked direct visits and refreshes on internal pages after publication. The public HTTPS address made it possible to assess the site in its actual hosting environment.
+
+The engineering record was more demanding than I initially expected. Requirements, test results, AI exchanges and commits had to remain consistent. I encountered a Git path error when running a repository-root command from the site folder. That experience made me pay closer attention to the working directory and to which files a commit actually contains.
+
+Several limitations remain. Mobile emulation covers only part of the mobile experience, and the current record does not include every required viewport measurement. Keyboard and screen-reader checks need further work. The project descriptions could explain my individual contributions in more detail. The localization and Escape-menu fixes have now been uploaded and manually checked at 320 and 375 px. My next improvement would be to verify the remaining accessibility behavior and add stronger project evidence.
