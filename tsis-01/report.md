@@ -13,9 +13,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | free E-Site |
-| Assistant (tool) | ChatGPT |
-| Exact model (with its version, or `not displayed`) | Astra-6 |
+| Vibe-coding platform and plan (`free` and its name) | Bolt.new, free plan |
+| Assistant (tool) | Bolt.new for the initial implementation; Codex for subsequent corrections and review |
+| Exact model (with its version, or `not displayed`) | Bolt.new: not displayed; Codex model recorded per exchange in ai-evidence.md |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | React, TypeScript, Vite, CSS with Tailwind tooling, Lucide React and static HTML generation. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
 | Hosting (InfinityFree, the subdomain) | InfinityFree, https://yerassyl-portfolio.freehosting.dev/ |
@@ -87,13 +87,13 @@ These requirements form the pre-development baseline. All quality targets await 
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Profile, education, subjects, achievements and interests | US-01, FR-01, FR-02, FR-04, FR-05 | must | 1 | Planned |
-| Navigation and responsive layout | US-03, US-05, FR-06, FR-07, NFR-01, NFR-02 | must | 1 | Planned |
-| Three-language content and language switch | US-03, FR-06, NFR-07 | must | 1 | Planned |
-| Static Projects pages, localized details and direct links | US-02, US-06, FR-03, FR-10 | must | 2 | Planned |
-| Professional contact and privacy statement | US-04, FR-08, FR-09 | must | 2 | Planned |
-| Project filter and input feedback | US-02, FR-11, NFR-05 | should | 2 | Planned |
-| Accessibility and quality verification | NFR-01, NFR-02, NFR-03, NFR-04, NFR-05, NFR-06, NFR-07 | must | 2 | Planned |
+| Profile, education, subjects, achievements and interests | US-01, FR-01, FR-02, FR-04, FR-05 | must | 1 | Partial: profile, education, skills and interests implemented; completed subjects and achievements are not separately documented |
+| Navigation and responsive layout | US-03, US-05, FR-06, FR-07, NFR-01, NFR-02 | must | 1 | Implemented; verified at 320/375 px, exact 768/1440 px checks outstanding |
+| Three-language content and language switch | US-03, FR-06, NFR-07 | must | 1 | Implemented |
+| Static Projects pages, localized details and direct links | US-02, US-06, FR-03, FR-10 | must | 2 | Implemented |
+| Professional contact and privacy statement | US-04, FR-08, FR-09 | must | 2 | Implemented |
+| Project filter and input feedback | US-02, FR-11, NFR-05 | should | 2 | Implemented |
+| Accessibility and quality verification | NFR-01, NFR-02, NFR-03, NFR-04, NFR-05, NFR-06, NFR-07 | must | 2 | In progress: recorded checks passed; Lighthouse and full accessibility verification outstanding |
 
 ### 2.5 Checkpoints
 
@@ -114,23 +114,21 @@ is optional: a question you asked me, and the answer, if any.
 
 ### 3.1 Content inventory
 
-This is the planned inventory. In the language columns, `planned` means the translation is pending and `yes` will mean it exists. A shared visual without embedded text is marked `n/a`; its caption and alternative text are tracked separately.
+The inventory describes the current release. `yes` indicates localized content is present; `n/a` indicates a shared resource or an unused content type.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Home — introduction, public display name and links to Projects and Contact | planned | planned | planned | Owner's chosen name and original introduction | Publish after the owner approves the wording and name. |
-| About — university, major and School No. 114 | planned | planned | planned | Owner's education history, described in their own words | Verify accuracy and clear each detail for public display. |
-| About — completed subjects, skills and achievements | planned | planned | planned | Owner's coursework and verified examples | Use original summaries; keep grade records and certificates offline. |
-| About — interests, hobbies and future goals | planned | planned | planned | Owner's personal account | Owner chooses the details and reviews all translations. |
-| Projects — titles, descriptions, individual contributions, technologies and outcomes | planned | planned | planned | Owner's project notes; identify collaborators' contributions where applicable | Generate localized pages from approved records. Obtain permission before naming anyone else. |
-| Projects — filter label, instructions, results, empty state, reset and input feedback | planned | planned | planned | Original interface copy maintained by the owner | Owner reviews meaning and terminology in each language. |
-| Contact — invitation, professional link label and privacy statement | planned | planned | planned | Owner's original text and chosen public GitHub profile | Owner approves the destination and checks the statement against the deployed site. |
-| Shared text — navigation, language switch, buttons, page titles and metadata | planned | planned | planned | Owner's site copy and reviewed translations | Use original wording across all four pages. |
-| Home and Projects — preview images | n/a | n/a | n/a | Planned text-free images of the owner's work; exact files pending selection | Use owner-created imagery. For each reused element, record its creator, source, licence and required credit before use. |
-| Image captions and informative alt text | planned | planned | planned | Owner's description of each selected image | Write and review original descriptions for each language. |
-| Icons — navigation or external-link indicators | n/a | n/a | n/a | Planned original, text-free SVG icons by the owner | No third-party icon set selected. Record the specific licence and attribution if a set is adopted. |
-| External URLs — project repository or demo, professional GitHub profile | n/a | n/a | n/a | Owner selects each URL; destination content belongs to its respective authors | Link to approved public destinations. Reuse of a linked image, logo or text requires its own licence or permission record. |
-| External project link labels | planned | planned | planned | Original labels written for each project by the owner | Verify that each translated label identifies its destination. |
+| Home introduction and featured projects | yes | yes | yes | Khudaibergen Yerassyl; profile and project records in content.ts | Personal information approved for public display; original portfolio text. |
+| About education: KBTU, Computer Science, School No. 114 | yes | yes | yes | Khudaibergen Yerassyl; education record | Approved public biographical information. |
+| About skills, interests and goals | yes | yes | yes | Khudaibergen Yerassyl; localized profile text | Original summaries; no grades or private documents published. Completed subjects and achievements are not separately listed. |
+| Projects: three titles, descriptions and technology lists | yes | yes | yes | Khudaibergen Yerassyl; verified project records | Descriptions approved for publication; project technology names identify the tools used. |
+| Filter controls, counts, empty-state and reset text | yes | yes | yes | Portfolio interface text in content.ts | Project-authored interface copy with AI assistance. |
+| Contact links and privacy statement | yes | yes | yes | Khudaibergen Yerassyl; approved GitHub and LinkedIn profiles | Public professional destinations; no private phone or address. |
+| Navigation, headings, buttons and metadata | yes | yes | yes | Portfolio translations in content.ts | Project-authored localized copy with AI assistance. |
+| Decorative preview illustration | n/a | n/a | n/a | Project-authored CSS/HTML in App.tsx and index.css | Generated for this portfolio; no third-party photograph reused. |
+| Preview accessible description | yes | yes | yes | Localized focusTitle, used as the role=img accessible name | Original interface text. No raster-image captions are used. |
+| Icons | n/a | n/a | n/a | Lucide contributors; lucide-react 0.446.0 | ISC; inherited Feather portions retain MIT notices in the package licence. |
+| Professional URLs and their link labels | yes | yes | yes | Khudaibergen Yerassyl; GitHub and LinkedIn destinations | Links to public profiles; external content remains with its respective owners. |
 
 ### 3.2 Personal details
 
@@ -229,11 +227,14 @@ All four pages share the header, navigation, footer and KK / RU / EN switch. On 
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| React 19.3.1 | Installed dependency in site/package.json for the planned UI components. | MIT — node_modules/react/LICENSE |
-| React DOM 19.3.1 | Installed dependency for React rendering, including the planned build-time HTML generation. | MIT — node_modules/react-dom/LICENSE |
-| Vite 8.4.2 | Installed development dependency for the local development and production build tooling. | MIT — node_modules/vite/LICENSE.md |
+| React 18.3.1 | Browser UI components | MIT; node_modules/react/LICENSE |
+| React DOM 18.3.1 | Mounts the React application in the browser | MIT; node_modules/react-dom/LICENSE |
+| Vite 7.3.7 | Local development and production bundling | MIT; node_modules/vite/LICENSE.md |
+| Lucide React 0.446.0 | Navigation and interface icons | ISC, with MIT notices for inherited Feather portions; node_modules/lucide-react/LICENSE |
+| TypeScript 5.6.3 | Type checking and transpiling shared content in the static generator | Apache-2.0; node_modules/typescript/LICENSE.txt |
+| Tailwind CSS 3.4.17 | CSS utility generation | MIT; node_modules/tailwindcss/LICENSE |
 
-Versions are pinned in package.json and package-lock.json. Installation was verified with npm ls --depth=0. Licences were checked in the installed packages. UI implementation and build configuration are pending. Preserve the applicable copyright and licence notices when distributing the release.
+These are the resolved versions in package-lock.json. package.json uses compatible version ranges. The static generator reads shared content and produces HTML separately from the React browser renderer. Preserve the applicable copyright and licence notices when distributing dependencies.
 
 ---
 
@@ -294,12 +295,12 @@ After removal, npm run typecheck, npm run lint and npm run build all passed. The
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | Codex inspected the source and generated HTML. Corrected navigation accessibility labels, page headings and metadata. Owner language review remains pending. Technical category labels and decorative preview text still include English and require a final language review. |
-| How the switch keeps the visitor on the same page | Locale links retain the page path. The React switch also retains the project fragment and scrolls to its target after rendering. Static HTML includes equivalent page links for all three languages. Browser interaction checks remain pending. |
+| How I reviewed the translations (and which tools assisted) | I manually reviewed all four pages in Kazakh, Russian and English. Codex assisted with source and generated-HTML inspection and corrected labels, headings, metadata and technical category translations. The deployed language and content checks are recorded in T-13, T-16 and T-20. |
+| How the switch keeps the visitor on the same page | Locale links retain the page path. The React switch also retains the project fragment and scrolls to its target after rendering. Static HTML includes equivalent page links for all three languages. Manual switching on the deployed site passed in T-16. |
 | `lang` attribute per language | Generated documents use kk, ru and en. The React UI updates document language on navigation. |
-| UTF-8 and Kazakh letters checked on the deployed site | Local HTML checks passed for UTF-8 declarations and absence of Unicode replacement characters across 12 routes. Public-hosting and visual checks of Kazakh letters remain pending. |
+| UTF-8 and Kazakh letters checked on the deployed site | Local HTML checks passed for UTF-8 declarations and absence of Unicode replacement characters across 12 routes. Manual inspection of the published Kazakh pages passed; language screenshots are saved in evidence/ and the deployed checks are recorded in T-16 and T-20. |
 
-The prerenderer now reads translations and projects from src/content.ts. Static Contact pages include actual professional links and the privacy statement. All 12 generated routes passed file checks for metadata, language links and relevant project IDs/contact links. TypeScript, ESLint and the production build passed during this change. These file checks do not establish browser usability or translation accuracy.
+The prerenderer now reads translations and projects from src/content.ts. Static Contact pages include actual professional links and the privacy statement. All 12 generated routes passed file checks for metadata, language links and relevant project IDs/contact links. TypeScript, ESLint and the production build passed during this change. The file checks are supplemented by the manual language and usability checks recorded in section 7. The interface still contains a translation-review notice; its removal is a separate source change.
 
 ---
 
