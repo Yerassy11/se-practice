@@ -1,8 +1,8 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Khudaibergen Yerassyl
+**Group:** Minday 16:00-19:00
+**Date:** 2026-12-09
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -106,7 +106,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-09 | 6717056 | — | Added desktop/mobile wireframes, sequence and component diagrams, populated report sections and the initial dependency manifests. |
 | CP3 Prototype | 2026-12-09 | 99ea9f6 | — | Imported the Bolt output after the second prompt, including three projects, translations, static generator, project documentation and initial AI evidence. |
 | CP4 Quality | 2026-12-10 | 7c67778 | — | Recorded report updates, user testing, local-check evidence and deployed-site screenshots. Source fixes still await their own commit. |
-| CP5 Launch | Pending final release | Pending final release commit | — | Website published; final source commit, verification and release tag remain pending. |
+| CP5 Launch | 2026-12-11 | 6426713 | — | Published the updated source and recorded mobile verification, launch URL and reflection. Release documentation follows this source snapshot. |
 
 ---
 
@@ -310,7 +310,7 @@ The prerenderer now reads translations and projects from src/content.ts. Static 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
 | AC-01 | FR-02 | T-12, T-14 | PASS |
-| AC-02 | FR-03 | T-05, T-07 | Pending browser selection and owner verification |
+| AC-02 | FR-03 | T-05, T-07, T-20 | PASS |
 | AC-03 | FR-06 | T-03, T-04, T-08, T-16 | PASS |
 | AC-04 | FR-08 | T-06, T-17 | PASS |
 | AC-05 | NFR-01 | T-14 | PASS |
@@ -320,7 +320,7 @@ Partial checks are explicitly marked. FR-10 and AC-06 were revised to cover stat
 
 ### 7.2 Executed tests
 
-T-01 through T-12 inspect local responses and generated HTML; their results and timestamp are in evidence/local-checks.json. T-13 through T-18 document manual checks reported by the owner and classmate. Their scope is limited to the recorded actions and environments.
+T-01 through T-12 inspect local responses and generated HTML; their results and timestamp are in evidence/local-checks.json. T-13 through T-20 document manual checks reported by the owner and classmate. Their scope is limited to the recorded actions and environments.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -347,6 +347,8 @@ T-01 through T-12 inspect local responses and generated HTML; their results and 
 Pending checks cover full keyboard interaction and focus restoration, accessibility tools, exact layouts at 768/1440 px, missing assets, malformed filter input and full coverage of all public routes and assets.
 
 Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions were not supplied. On 2026-12-11, the owner confirmed a fresh upload to htdocs and successful checks of all four pages at 320 and 375 px, including navigation, filtering and Escape menu closing. This evidence does not establish results on a physical phone or at 768 and 1440 px.
+
+| T-20 | deployed-site | Open all three project details and all four pages in kk, ru and en; inspect descriptions, technologies and visible assets | Accurate project details and complete page rendering | All project descriptions and technologies verified; all pages display their styles, icons and other visible elements correctly | PASS | Manual public-site verification; 2026-12-11 |
 
 ### 7.3 Automated checks
 
@@ -428,7 +430,7 @@ Findings and verification:
 | 1 | Use ordinary anchors for internal and language navigation. | accepted | Browser navigation handles fragments and history directly. | RouteLink in App.tsx no longer prevents default navigation. Build and typecheck passed. |
 | 2 | Announce changing filter counts through a polite live region. | accepted | Assistive technology needs a discoverable result update. | Result span in App.tsx has role=status and aria-live=polite. Browser verification pending. |
 | 3 | Remove the unconfirmed Almaty location. | accepted | The owner's supplied profile prompt does not confirm it. | Location removed from content.ts and Home. |
-| 4 | Treat a passing static About check as a complete AC-01 pass. | corrected | Static content confirms only part of the navigation criterion. | Section 7.1 records static content PASS with browser navigation pending. |
+| 4 | Treat a passing static About check as a complete AC-01 pass. | corrected | Static content confirms only part of the navigation criterion. | T-12 verifies static content; the subsequent manual navigation in T-14 completes AC-01. |
 | 5 | Remove all FastAPI references because the portfolio uses static hosting. | rejected | The owner's prompts explicitly name FastAPI as a skill and project technology. | Those descriptions are retained; the website itself has no FastAPI service. |
 
 ---
@@ -440,7 +442,7 @@ Findings and verification:
 | | |
 | --- | --- |
 | Public URL (https://…) | https://yerassyl-portfolio.freehosting.dev/ |
-| Final commit | |
+| Final commit | 6426713 |
 | Release tag | tsis-01-release (planned) |
 | Launch date | 2026-12-09 |
 | Hosting limitations | No hosting issue reported during the owner's manual checks in Chrome and Yandex Browser. |
@@ -455,22 +457,19 @@ Findings and verification:
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
+| Every language | PASS | All four pages checked in kk, ru and en; T-16 and T-20. |
+| Every navigation path | PASS | Navigation through all four pages in all three languages and all project details checked; T-14, T-15 and T-20. |
+| Every asset (images, fonts, styles) | PASS | Visual inspection found no missing styles, icons or other visible elements across the twelve localized pages; T-20. |
+| Every form | PASS | Project search and reset checked; T-18. Contact uses links and has no submission form. |
 | Mobile layout | PASS | Owner checked all four pages at 320 and 375 px after updating htdocs on 2026-12-11; no horizontal scrolling; menu and filter work. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Current working-tree results. A separate clean-copy check confirmed that W2 passes without local dependencies.
+The working directory check reports W2 because local development dependencies are installed. They are ignored by Git. The separate clean submission copy excludes node_modules and build output and is validated independently.
 
 | Check | Why it stays |
 | --- | --- |
-| W2 | site/node_modules must not be committed |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L9 | section 7.1: AC-02 still needs explicit project-detail selection and content verification |
-| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| W2 | Local working directory only: site/node_modules contains development dependencies; excluded from the clean submission. |
 
 ---
 
