@@ -1,0 +1,116 @@
+{
+    "executedAt":  "2026-12-09T17:19:55.705Z",
+    "baseUrl":  "http://127.0.0.1:4173",
+    "limitations":  "HTTP and static HTML checks only. Browser, responsive layout, accessibility automation, public HTTPS and another-person testing remain pending.",
+    "records":  [
+                    {
+                        "id":  "T-01",
+                        "category":  "navigation",
+                        "steps":  "Request all 12 locale/page URLs directly",
+                        "expected":  "All return HTTP 200 and a nonempty HTML document",
+                        "observed":  "All return HTTP 200 and a nonempty HTML document",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-02",
+                        "category":  "navigation",
+                        "steps":  "Inspect navigation links in every response",
+                        "expected":  "Each page links to all four pages in its locale",
+                        "observed":  "Each page links to all four pages in its locale",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-03",
+                        "category":  "language switching",
+                        "steps":  "Inspect language links in all 12 HTML responses",
+                        "expected":  "Each language link retains the page path",
+                        "observed":  "Each language link retains the page path",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-04",
+                        "category":  "language switching",
+                        "steps":  "Inspect generated titles and descriptions",
+                        "expected":  "Every page has a title, description and correct html lang",
+                        "observed":  "Every page has a title, description and correct html lang",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-05",
+                        "category":  "links",
+                        "steps":  "Inspect all Projects responses",
+                        "expected":  "All three stable project IDs and detail links exist",
+                        "observed":  "All three stable project IDs and detail links exist",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-06",
+                        "category":  "links",
+                        "steps":  "Inspect all Contact responses",
+                        "expected":  "Owner-approved LinkedIn and GitHub destinations are present",
+                        "observed":  "Owner-approved LinkedIn and GitHub destinations are present",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-07",
+                        "category":  "error handling",
+                        "steps":  "Read project HTML without executing scripts",
+                        "expected":  "All project titles, descriptions and technologies exist before JavaScript runs",
+                        "observed":  "All project titles, descriptions and technologies exist before JavaScript runs",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-08",
+                        "category":  "language switching",
+                        "steps":  "Decode response HTML as UTF-8",
+                        "expected":  "UTF-8 declared and no replacement character in any response",
+                        "observed":  "UTF-8 declared and no replacement character in any response",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-09",
+                        "category":  "accessibility",
+                        "steps":  "Inspect static main landmark and h1",
+                        "expected":  "One main and one h1 exist per static document",
+                        "observed":  "One main and one h1 exist per static document",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-10",
+                        "category":  "links",
+                        "steps":  "Resolve generated script and stylesheet paths against dist",
+                        "expected":  "All referenced local scripts and styles exist",
+                        "observed":  "All referenced local scripts and styles exist",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-11",
+                        "category":  "forms",
+                        "steps":  "Inspect static project HTML before JavaScript",
+                        "expected":  "No nonfunctional filter input or select is emitted into static HTML",
+                        "observed":  "No nonfunctional filter input or select is emitted into static HTML",
+                        "result":  "PASS",
+                        "environment":  "Local Vite preview HTTP + Node assertions; no browser"
+                    },
+                    {
+                        "id":  "T-12",
+                        "category":  "navigation",
+                        "steps":  "Compare About content with AC-01",
+                        "expected":  "About includes university, major and previous school",
+                        "observed":  "Rebuilt About HTML contains KBTU, Computer Science and School No. 114 in kk, ru and en.",
+                        "result":  "PASS",
+                        "environment":  "Local generated HTML inspection after rebuild; no browser",
+                        "recheckedAt":  "2026-12-09T17:34:29.4057269Z"
+                    }
+                ]
+}
