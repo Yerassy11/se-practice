@@ -27,7 +27,7 @@ function render(locale, page) {
     projects: '<h1>' + escapeHtml(copy.nav.projects) + '</h1><p>' + escapeHtml(copy.featuredText) + '</p>' + cards,
     contact: '<h1>' + escapeHtml(copy.nav.contact) + '</h1><p>' + escapeHtml(copy.contactLead) + '</p>' + contact + privacy,
   };
-  return '<div class="prerendered-content"><header><strong>' + escapeHtml(profile.name) + '</strong><nav aria-label="' + escapeHtml(ui.navigation) + '">' + navigation + '</nav><nav aria-label="' + escapeHtml(ui.languageSelector) + '">' + languages + '</nav></header><main>' + bodies[page] + '</main><footer>' + contact + '<p>' + escapeHtml(copy.pendingReview) + '</p></footer></div>';
+  return '<div class="prerendered-content"><header><strong>' + escapeHtml(profile.name) + '</strong><nav aria-label="' + escapeHtml(ui.navigation) + '">' + navigation + '</nav><nav aria-label="' + escapeHtml(ui.languageSelector) + '">' + languages + '</nav></header><main>' + bodies[page] + '</main><footer>' + contact + '</footer></div>';
 }
 
 for (const locale of locales) {

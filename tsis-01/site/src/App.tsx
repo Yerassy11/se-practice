@@ -263,7 +263,7 @@ function AboutPage({ locale }: { locale: Locale }) {
     <main>
       <PageIntro eyebrow={copy.nav.about} title={copy.nav.about} text={copy.aboutLead} />
       <section className="section section-light about-layout">
-        <div className="about-sidebar"><p className="section-kicker">{profile.name}</p><p className="sidebar-role">{interfaceText[locale].role}</p><div className="sidebar-line" /><p className="sidebar-note">{copy.pendingReview}</p></div>
+        <div className="about-sidebar"><p className="section-kicker">{profile.name}</p><p className="sidebar-role">{interfaceText[locale].role}</p><div className="sidebar-line" /></div>
         <div className="about-content">
           <div className="about-feature">
             <div className="about-feature-icon"><GraduationCap size={25} /></div>
@@ -332,7 +332,6 @@ function App() {
   }, []);
   const locale = getLocaleFromPath(location);
   const page = getPageFromPath(location);
-  const copy = translations[locale];
   useEffect(() => {
     const anchor = window.location.hash.slice(1);
     requestAnimationFrame(() => {
@@ -345,7 +344,7 @@ function App() {
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', translations[locale].heroText);
   }, [locale, page]);
-  return <div className={`app-shell page-${page}`}><Header locale={locale} page={page} />{page === 'home' && <HomePage locale={locale} />}{page === 'about' && <AboutPage locale={locale} />}{page === 'projects' && <ProjectsPage locale={locale} />}{page === 'contact' && <ContactPage locale={locale} />}<Footer locale={locale} /><div className="translation-note" aria-label={copy.pendingReview}><span /><span>{copy.pendingReview}</span></div></div>;
+  return <div className={`app-shell page-${page}`}><Header locale={locale} page={page} />{page === 'home' && <HomePage locale={locale} />}{page === 'about' && <AboutPage locale={locale} />}{page === 'projects' && <ProjectsPage locale={locale} />}{page === 'contact' && <ContactPage locale={locale} />}<Footer locale={locale} /></div>;
 }
 
 export default App;
