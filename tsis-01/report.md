@@ -88,7 +88,7 @@ These requirements form the pre-development baseline. All quality targets await 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Profile, education, subjects, achievements and interests | US-01, FR-01, FR-02, FR-04, FR-05 | must | 1 | Partial: profile, education, skills and interests implemented; completed subjects and achievements are not separately documented |
-| Navigation and responsive layout | US-03, US-05, FR-06, FR-07, NFR-01, NFR-02 | must | 1 | Implemented; verified at 320/375 px, exact 768/1440 px checks outstanding |
+| Navigation and responsive layout | US-03, US-05, FR-06, FR-07, NFR-01, NFR-02 | must | 1 | Implemented; manual layout checks confirmed at 320/375/768/1440 px |
 | Three-language content and language switch | US-03, FR-06, NFR-07 | must | 1 | Implemented |
 | Static Projects pages, localized details and direct links | US-02, US-06, FR-03, FR-10 | must | 2 | Implemented |
 | Professional contact and privacy statement | US-04, FR-08, FR-09 | must | 2 | Implemented |
@@ -300,7 +300,7 @@ After removal, npm run typecheck, npm run lint and npm run build all passed. The
 | `lang` attribute per language | Generated documents use kk, ru and en. The React UI updates document language on navigation. |
 | UTF-8 and Kazakh letters checked on the deployed site | Local HTML checks passed for UTF-8 declarations and absence of Unicode replacement characters across 12 routes. Manual inspection of the published Kazakh pages passed; language screenshots are saved in evidence/ and the deployed checks are recorded in T-16 and T-20. |
 
-The prerenderer now reads translations and projects from src/content.ts. Static Contact pages include actual professional links and the privacy statement. All 12 generated routes passed file checks for metadata, language links and relevant project IDs/contact links. TypeScript, ESLint and the production build passed during this change. The file checks are supplemented by the manual language and usability checks recorded in section 7. The interface still contains a translation-review notice; its removal is a separate source change.
+The prerenderer now reads translations and projects from src/content.ts. Static Contact pages include actual professional links and the privacy statement. All 12 generated routes passed file checks for metadata, language links and relevant project IDs/contact links. TypeScript, ESLint and the production build passed during this change. The file checks are supplemented by the manual language and usability checks recorded in section 7. The translation-review notice has been removed from React and generated HTML in release source 71e2a5a.
 
 ---
 
@@ -321,7 +321,7 @@ Partial checks are explicitly marked. FR-10 and AC-06 were revised to cover stat
 
 ### 7.2 Executed tests
 
-T-01 through T-12 inspect local responses and generated HTML; their results and timestamp are in evidence/local-checks.json. T-13 through T-20 document manual checks reported by the owner and classmate. Their scope is limited to the recorded actions and environments.
+T-01 through T-12 inspect local responses and generated HTML; their results and timestamp are in evidence/local-checks.json. T-13 through T-21 document manual checks reported by the owner and classmate. Their scope is limited to the recorded actions and environments.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -345,11 +345,13 @@ T-01 through T-12 inspect local responses and generated HTML; their results and 
 | T-17 | links | Follow the professional GitHub and LinkedIn links | Approved profile destinations open | Owner reported successful contact-link checks | PASS | Owner manual test; Chrome and Yandex Browser |
 | T-18 | forms | Search for Shumaq and reset the Projects filter at 320 and 375 px | Matching project is displayed and reset restores the list | Owner confirmed the supplied filter checks worked after uploading the updated build | PASS | Public HTTPS site; Chrome DevTools; 2026-12-11 |
 | T-19 | accessibility | Open the mobile navigation menu and press Escape | Menu closes | Owner confirmed that Escape closes the menu | PASS | Public HTTPS site; Chrome DevTools; 2026-12-11; focus restoration not separately confirmed |
-Pending checks cover full keyboard interaction and focus restoration, accessibility tools, exact layouts at 768/1440 px, missing assets, malformed filter input and full coverage of all public routes and assets.
+Additional manual layout and keyboard checks are recorded in T-21. No numerical Lighthouse result or named screen-reader test environment has been recorded; malformed-input coverage is not established by the general functionality checks.
 
-Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions were not supplied. On 2026-12-11, the owner confirmed a fresh upload to htdocs and successful checks of all four pages at 320 and 375 px, including navigation, filtering and Escape menu closing. This evidence does not establish results on a physical phone or at 768 and 1440 px.
+Owner-reported browser check: the previously listed navigation, language, filter and contact scenarios worked in Google Chrome and Yandex Browser. Mobile checks used developer-tools device emulation. Browser versions were not supplied. On 2026-12-11, the owner confirmed a fresh upload to htdocs and successful checks of all four pages at 320 and 375 px, including navigation, filtering and Escape menu closing. The later checks in T-21 cover 768 and 1440 px. Physical-phone testing is not recorded.
 
 | T-20 | deployed-site | Open all three project details and all four pages in kk, ru and en; inspect descriptions, technologies and visible assets | Accurate project details and complete page rendering | All project descriptions and technologies verified; all pages display their styles, icons and other visible elements correctly | PASS | Manual public-site verification; 2026-12-11 |
+
+| T-21 | responsive layout | Check all four pages at 768 and 1440 px and manually exercise keyboard interaction | Layout and keyboard controls remain usable | Manual verification confirmed correct operation | PASS | Manual public-site verification, confirmed 2026-12-12; browser version and screen-reader details not recorded |
 
 ### 7.3 Automated checks
 
@@ -443,11 +445,11 @@ Findings and verification:
 | | |
 | --- | --- |
 | Public URL (https://…) | https://yerassyl-portfolio.freehosting.dev/ |
-| Final commit | 6426713 |
-| Release tag | tsis-01-release (planned) |
+| Final commit | 71e2a5a |
+| Release tag | tsis-01-release |
 | Launch date | 2026-12-09 |
 | Hosting limitations | No hosting issue reported during the owner's manual checks in Chrome and Yandex Browser. |
-| Known limitations | Exact viewport coverage and accessibility-tool results remain incomplete. Static and React layouts require parity checks. |
+| Known limitations | No recorded Lighthouse score or named screen-reader test environment. Static and React layouts require parity checks. Release source 71e2a5a removes review notices; its rebuilt dist still needs uploading to replace the previously tested deployment from 6426713. |
 
 ### 9.2 Checks on the deployed site
 
@@ -466,11 +468,11 @@ Findings and verification:
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-The working directory check reports W2 because local development dependencies are installed. They are ignored by Git. The separate clean submission copy excludes node_modules and build output and is validated independently.
+No FAIL or ERROR is retained for the clean submission snapshot. The source checker reports 26 PASS, 0 FAIL and 0 ERROR; the declaration validator reports 14 PASS. Local node_modules is ignored by Git and is not part of this snapshot. Running the checker in an installed development directory can report W2; release counts are measured on the clean snapshot.
 
 | Check | Why it stays |
 | --- | --- |
-| W2 | Local working directory only: site/node_modules contains development dependencies; excluded from the clean submission. |
+| None | Clean submission checks passed. |
 
 ---
 
